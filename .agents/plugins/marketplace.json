@@ -1,0 +1,20 @@
+{
+  "name": "browse-ai",
+  "interface": {
+    "displayName": "Browse AI"
+  },
+  "plugins": [
+    {
+      "name": "browse-ai",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}

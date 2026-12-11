@@ -1,0 +1,49 @@
+name: Validate
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  consistency:
+    name: Manifests, MCP configs and skills agree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate repository
+        run: node scripts/validate.mjs
+
+      - name: Run skill script tests
+        run: |
+          shopt -s globstar nullglob
+          tests=(skills/**/*.test.ts skills/**/*.test.mjs)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "No skill script tests found."
+          else
+            node --test "${tests[@]}"
+          fi
+
+  claude:
+    name: Claude Code plugin and marketplace manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate with the Claude Code CLI
+        run: npx -y @anthropic-ai/claude-code plugin validate .

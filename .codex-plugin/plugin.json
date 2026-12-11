@@ -1,0 +1,43 @@
+{
+  "name": "browse-ai",
+  "version": "0.1.0",
+  "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
+  "author": {
+    "name": "Browse AI",
+    "url": "https://www.browse.ai"
+  },
+  "homepage": "https://www.browse.ai",
+  "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "browse-ai",
+    "web-scraping",
+    "web-data",
+    "data-extraction",
+    "web-monitoring",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./agents/codex/.mcp.json",
+  "interface": {
+    "displayName": "Browse AI",
+    "shortDescription": "Browse AI skills and MCP tools for Codex",
+    "longDescription": "Official Browse AI plugin for Codex. Includes agent skills for building robots, shaping their tables and checking extracted data, plus the Browse AI MCP server for running robots, monitors, bulk runs and exports on your own workspace directly from Codex.",
+    "developerName": "Browse AI",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.browse.ai",
+    "privacyPolicyURL": "https://www.browse.ai/legal/privacy",
+    "termsOfServiceURL": "https://www.browse.ai/legal/terms",
+    "defaultPrompt": [
+      "Build a Browse AI robot that extracts every product name, price and URL from this category page.",
+      "Monitor this pricing page daily with Browse AI and tell me what changed.",
+      "Export the latest data my Browse AI robot captured as CSV and check it for gaps."
+    ],
+    "logo": "./assets/logo.png"
+  }
+}

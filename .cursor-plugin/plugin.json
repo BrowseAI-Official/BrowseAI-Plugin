@@ -1,0 +1,29 @@
+{
+  "name": "browse-ai",
+  "displayName": "Browse AI",
+  "version": "0.1.0",
+  "description": "Official Browse AI plugin for Cursor with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "author": {
+    "name": "Browse AI"
+  },
+  "homepage": "https://www.browse.ai",
+  "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "browse-ai",
+    "web-scraping",
+    "web-data",
+    "data-extraction",
+    "web-monitoring",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "web-scraping",
+    "data",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./agents/cursor/mcp.json"
+}
