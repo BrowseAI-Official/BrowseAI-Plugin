@@ -1,0 +1,16 @@
+{
+  "name": "browse-ai",
+  "description": "Browse AI plugins for AI agents that need web data",
+  "owner": {
+    "name": "Browse AI",
+    "url": "https://www.browse.ai"
+  },
+  "plugins": [
+    {
+      "name": "browse-ai",
+      "source": "./",
+      "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
+      "category": "data"
+    }
+  ]
+}

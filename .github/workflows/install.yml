@@ -1,0 +1,54 @@
+name: Install
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Installs in ${{ matrix.client }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - client: claude
+            package: "@anthropic-ai/claude-code"
+          - client: codex
+            package: "@openai/codex"
+          - client: gemini
+            package: "@google/gemini-cli"
+          - client: copilot
+            package: "@github/copilot"
+          - client: grok
+            package: "@xai-official/grok"
+          # Antigravity ships no npm package. Its installer downloads a
+          # checksummed binary.
+          - client: antigravity
+            installer: https://antigravity.google/cli/install.sh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the ${{ matrix.client }} CLI from npm
+        if: matrix.package
+        run: npm install --global ${{ matrix.package }}
+
+      - name: Install the ${{ matrix.client }} CLI with its installer
+        if: matrix.installer
+        run: |
+          curl -fsSL "${{ matrix.installer }}" | bash -s -- --dir "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install the plugin from this checkout and check what was registered
+        run: node scripts/test-install.mjs ${{ matrix.client }}

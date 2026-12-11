@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.browse/browse-ai",
+  "title": "Browse AI",
+  "description": "Extract and monitor structured data from any website with Browse AI robots.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.browse.ai",
+  "repository": {
+    "url": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.browse.ai/mcp"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+### Agents ###
+CLAUDE.local.md
+.claude/settings.local.json
+.temporary/
+
+### Node ###
+node_modules/
+npm-debug.log*
+
+### Release artifacts ###
+*.tar.gz
+*.zip
+
+### macOS ###
+.DS_Store
+._*

@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/checkout@v4
+        if: ${{ steps.release.outputs.release_created }}
+
+      - uses: actions/setup-node@v4
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          node-version: 22
+
+      - name: Validate the released tree
+        if: ${{ steps.release.outputs.release_created }}
+        run: node scripts/validate.mjs
+
+      # One archive that any supported host can load. The Gemini CLI installs a
+      # release from this archive, so gemini-extension.json must sit at its root.
+      - name: Create plugin archive
+        if: ${{ steps.release.outputs.release_created }}
+        run: |
+          tar -czvf browse-ai-plugin.tar.gz --dereference \
+            .claude-plugin/ .cursor-plugin/ .codex-plugin/ .kimi-plugin/ \
+            .grok-plugin/ .antigravity-plugin/ .github/plugin/ .plugin/ \
+            .agents/plugins/ agents/ \
+            gemini-extension.json mcp_config.json server.json BROWSE_AI.md \
+            skills/ assets/ README.md LICENSE
+
+      - name: Upload release asset
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ steps.release.outputs.tag_name }}" browse-ai-plugin.tar.gz

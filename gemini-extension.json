@@ -1,0 +1,16 @@
+{
+  "name": "browse-ai",
+  "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
+  "version": "0.1.0",
+  "contextFileName": "BROWSE_AI.md",
+  "mcpServers": {
+    "browse-ai": {
+      "url": "https://mcp.browse.ai/mcp",
+      "type": "http",
+      "headers": {
+        "X-Source-Name": "gemini-extension",
+        "X-Source-Version": "0.1.0"
+      }
+    }
+  }
+}
