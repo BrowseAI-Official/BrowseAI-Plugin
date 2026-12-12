@@ -49,6 +49,7 @@ Run this for a client (`claude`, `codex`, `gemini`, `copilot`, `grok` or `antigr
 - Keep the plugin name `browse-ai` and the MCP server key `browse-ai`. Installed copies are keyed by them, so a rename needs a migration plan.
 - Do not move `skills/`, `agents/`, the vendor manifest directories or the root `mcp_config.json`, and do not replace `skills/` with a symlink or submodule. Marketplace installs copy the plugin into a local cache, so anything outside the plugin root is lost.
 - When a description, keyword or URL changes, change it in every manifest.
+- Skill names are an interface. People type them, and other plugins and documents refer to this plugin's skills by name and quote their section headings. Renaming, merging or removing a skill is a breaking change: list the old and new names in the pull request description, and keep headings stable where you can.
 - Do not edit version numbers by hand. release-please bumps every manifest and every `X-Source-Version` header from `release-please-config.json`. A new file that carries a version must be added there and to `scripts/validate.mjs`.
 - Every MCP config sends `X-Source-Name` (which surface the install came from) and `X-Source-Version`. Keep one distinct source name per MCP config, and never declare a name that no install can send.
 - Use Conventional Commits. `feat:` and `fix:` produce a release; `docs:`, `chore:` and `ci:` do not.
