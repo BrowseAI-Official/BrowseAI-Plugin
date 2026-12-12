@@ -47,3 +47,6 @@ jobs:
 
       - name: Validate with the Claude Code CLI
         run: npx -y @anthropic-ai/claude-code plugin validate .
+
+      - name: Validate the folder submitted to Anthropic's directory
+        run: npx -y @anthropic-ai/claude-code plugin validate dist/claude --profile directory

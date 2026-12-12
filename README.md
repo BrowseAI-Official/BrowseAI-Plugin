@@ -4,9 +4,9 @@ Official [Browse AI](https://www.browse.ai) plugin for Claude Code, Cursor, Code
 
 - the Browse AI MCP server (`https://mcp.browse.ai/mcp`) to read your workspace, run robots once or in bulk, set up monitors that report page changes, and export what was captured
 - the `browse-ai` skill: how to work with a workspace, read data, run robots and diagnose failed runs
-- the `build-robot` skill: create a robot for a new site, or fix what an existing robot captures
-- the `build-table` skill: shape a robot's table into the columns you want and export it as CSV or JSON
-- the `qa-data` skill: check extracted data before you rely on it
+- the `scrape` skill: get data from a page, either as a one-time read or by handing over to a dataset build when you need many pages or repeat runs
+- the `scrape-dataset` skill: train or fix a robot, run it across many pages, shape its table into the columns you want and export it as CSV or JSON
+- the `qa-scraped-data` skill: check scraped data before you rely on it
 
 ## Getting started
 

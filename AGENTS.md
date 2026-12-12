@@ -16,6 +16,7 @@ This repository is the plugin distribution repo for Browse AI across Claude Code
 - `.claude/CLAUDE.md`: points Claude Code at this file. It lives under `.claude/` because a `CLAUDE.md` at the plugin root draws a validation warning
 - `assets/logo.png`: the logo every manifest points at
 - `scripts/validate.mjs`: checks that all of the above agree
+- `dist/claude/`: the folder submitted to Anthropic's plugin directory. `scripts/build-claude-directory.mjs` generates it from the Claude manifest, the Claude MCP config, `skills/` (without tests), the logo, the license and `scripts/claude-directory/README.md`. Never edit it by hand
 - `scripts/test-install.mjs`: installs the plugin into one agent CLI from this checkout and checks that the CLI registered the skills and the MCP server. CI runs it for Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity. Cursor, Kimi Code and VS Code have no command that installs a plugin without a sign-in or a terminal UI, so they are not covered
 - `MCP_CLIENT_SUPPORT.md`: which MCP capabilities each agent supports. It carries an "As of" date. Update the date and the sources whenever you change a cell
 
@@ -29,7 +30,13 @@ node scripts/validate.mjs
 claude plugin validate .
 ```
 
-Run both before committing. `node scripts/validate.mjs --strict` also fails on warnings and is what to run before a marketplace submission.
+```bash
+node scripts/build-claude-directory.mjs
+```
+
+Run this after changing a skill, the Claude manifest, the Claude MCP config or the logo. `scripts/validate.mjs` fails while `dist/claude/` is stale.
+
+Run all three before committing. `node scripts/validate.mjs --strict` also fails on warnings and is what to run before a marketplace submission.
 
 ```bash
 node scripts/test-install.mjs claude
@@ -57,6 +64,7 @@ Each of these was found by running the client, and each cost a failed install or
 | Antigravity | Loads `mcp_config.json` from the plugin root, with `serverUrl` and the server key `mcp`. `agy plugin validate --strict` warns that `AGENTS.md` is not loaded as a rule, which is intended |
 | Copilot CLI | Reads `.plugin/plugin.json` before `.github/plugin/plugin.json`, so both manifests point at `agents/open-plugin/.mcp.json` and Copilot installs send the `open-plugin` source name |
 | Claude Code | `claude plugin marketplace add` takes an absolute path or one that starts with `./`. A bare `.` is rejected |
+| Anthropic's directory | It scans every file in the submitted folder and refuses `CLAUDE.md` and `AGENTS.md` files, scripts that read environment variables, and workflow files that download and run code. That is why it gets `dist/claude/` and not the repository root. It wants the icon at `.claude-plugin/icon.png` |
 | Cursor, Kimi Code, VS Code | No command installs a plugin without a sign-in or a terminal UI, so `scripts/test-install.mjs` cannot cover them |
 
 ## Writing skills

@@ -12,7 +12,11 @@ node scripts/validate.mjs
 claude plugin validate .
 ```
 
-The first command checks that every manifest, MCP config and skill agrees with the others and that skill links resolve. The second validates the Claude Code plugin and marketplace manifests. CI runs both on every pull request, along with the tests for skill scripts:
+```bash
+node scripts/build-claude-directory.mjs
+```
+
+The first command checks that every manifest, MCP config and skill agrees with the others and that skill links resolve. The second validates the Claude Code plugin and marketplace manifests. The third regenerates `dist/claude/`, the folder submitted to Anthropic's plugin directory. Run it after changing a skill, the Claude manifest, the Claude MCP config or the logo, and commit the result. The first command fails while that folder is stale. CI runs the first two on every pull request, along with the tests for skill scripts:
 
 ```bash
 node --test skills/**/*.test.ts

@@ -8,7 +8,7 @@ description: >-
   website (prices, listings, jobs, reviews, directories, search results),
   wants a page watched for changes, mentions Browse AI, robots, monitors, bulk
   runs or credits, or asks why a Browse AI run failed. Start here before the
-  build-robot, build-table and qa-data skills.
+  scrape, scrape-dataset and qa-scraped-data skills.
 ---
 
 # Browse AI
@@ -20,9 +20,9 @@ deeper:
 
 | Skill | Use it for |
 |---|---|
-| `build-robot` | Creating a robot for a new site, or fixing what an existing robot captures |
-| `build-table` | Shaping a robot's table: columns, formulas, exports that match a wanted schema |
-| `qa-data` | Checking extracted data before anyone relies on it |
+| `scrape` | Getting data from a page when it is not yet clear how: decides between a one-time read and a dataset, and does the one-time read |
+| `scrape-dataset` | Building a dataset: training or fixing a robot, running it across many pages, shaping the table's columns, exporting |
+| `qa-scraped-data` | Checking scraped data before anyone relies on it |
 
 ## Vocabulary
 
@@ -131,7 +131,7 @@ behind a login the user does not own, say what the concern is before going furth
    you need.
 4. For more than a screenful of rows, export instead of paging: `browseai_create_data_table_export`
    with `destination: "local"`, then poll the robot's `dataTableExportsByIds` until `state` is done
-   and use `fileUrls`. See `build-table`.
+   and use `fileUrls`. See `scrape-dataset`.
 
 ## Run a robot
 
@@ -164,7 +164,11 @@ to pause and resume. To see what changed, read the monitor's tasks: `robot.tasks
    `shortDescription`, `sites`, `defaultInputParameters`). `browseai_create_robot_from_shared_robot`
    installs one. Templates for extraction and monitoring run a first task straight away, which
    costs credits.
-2. Otherwise build one. That is the `build-robot` skill.
+2. For a one-time read of one or two pages, use the `scrape` skill. It runs a prebuilt page
+   reader and needs no training.
+3. For many pages with the same layout, or data to collect again later, build a robot. That is
+   the `scrape-dataset` skill. To list a site's pages, it uses the prebuilt sitemap robots; do
+   not train a robot on a sitemap.
 
 ## When a run fails
 
@@ -172,13 +176,13 @@ Read the task's `status`, `failureReason`, `userFriendlyError` and `errorStepInd
 
 | `failureReason` | Usually means |
 |---|---|
-| `botDetection` | The site blocked the visit. Rerun once; `build-robot` covers what to change when it keeps happening |
+| `botDetection` | The site blocked the visit. Rerun once; `scrape-dataset` covers what to change when it keeps happening |
 | `unavailable` | The page or site could not be reached. Check the URL in a browser before rerunning |
 | `noResults` | The page loaded and had nothing to capture: an empty search, a removed item, or a changed layout |
 | `unauthorized` | The page needs a login the robot does not have |
 | `networkError` | A connection problem on the way. Rerun once |
 
 If the same robot fails repeatedly on a page that loads in a browser, the layout probably changed
-and the robot needs retraining (`build-robot`). If a tool itself misbehaves, returns a confusing
+and the robot needs retraining (`scrape-dataset`). If a tool itself misbehaves, returns a confusing
 error or lacks something you needed, send one `browseai_report_feedback` after you have finished
 trying, without personal data or customer content.

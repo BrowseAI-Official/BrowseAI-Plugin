@@ -95,6 +95,16 @@
           "type": "json",
           "path": "mcp_config.json",
           "jsonpath": "$.mcpServers.mcp.headers[\"X-Source-Version\"]"
+        },
+        {
+          "type": "json",
+          "path": "dist/claude/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "dist/claude/.mcp.json",
+          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
         }
       ]
     }

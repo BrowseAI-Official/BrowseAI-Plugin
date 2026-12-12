@@ -1,0 +1,32 @@
+{
+  "name": "browse-ai",
+  "displayName": "Browse AI",
+  "version": "0.1.0",
+  "description": "Official Browse AI plugin for Claude Code with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "author": {
+    "name": "Browse AI",
+    "url": "https://www.browse.ai"
+  },
+  "homepage": "https://www.browse.ai",
+  "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "browse-ai",
+    "web-scraping",
+    "web-data",
+    "data-extraction",
+    "web-monitoring",
+    "scraper",
+    "crawler",
+    "automation",
+    "no-code",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://help.browse.ai",
+  "supportUrl": "https://help.browse.ai",
+  "privacyPolicyUrl": "https://www.browse.ai/legal/privacy",
+  "termsOfServiceUrl": "https://www.browse.ai/legal/terms",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

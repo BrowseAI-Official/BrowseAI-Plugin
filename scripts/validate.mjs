@@ -7,6 +7,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { OUTPUT_DIRECTORY, findStaleFiles } from "./build-claude-directory.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const strict = process.argv.includes("--strict");
 
@@ -121,7 +123,14 @@ if (server) {
 const releaseConfig = readJson("release-please-config.json");
 if (releaseConfig) {
   const bumped = new Set((releaseConfig.packages?.["."]?.["extra-files"] ?? []).map((f) => f.path));
-  const versioned = [...manifests, "server.json", ...mcpConfigs.map(([file]) => file)];
+  const versioned = [
+    ...manifests,
+    "server.json",
+    ...mcpConfigs.map(([file]) => file),
+    // The generated copies carry a version too, and a release must not leave them stale.
+    `${OUTPUT_DIRECTORY}/.claude-plugin/plugin.json`,
+    `${OUTPUT_DIRECTORY}/.mcp.json`,
+  ];
   for (const file of new Set(versioned)) {
     if (!bumped.has(file)) error("release-please-config.json", `extra-files does not list ${file}`);
   }
@@ -210,6 +219,11 @@ if (!existsSync(logo)) {
   }
 }
 if (!existsSync(join(root, "LICENSE"))) error("LICENSE", "missing");
+
+// 8. The folder submitted to Anthropic's plugin directory matches its sources.
+for (const problem of findStaleFiles()) {
+  error(OUTPUT_DIRECTORY, `${problem}; run node scripts/build-claude-directory.mjs`);
+}
 
 for (const message of warnings) console.log(`warning  ${message}`);
 for (const message of errors) console.log(`error    ${message}`);

@@ -10,9 +10,9 @@ Browse AI, robots, monitors, bulk runs or credits.
 ## Skills
 
 - `browse-ai`: start here. Workspaces, reading data, running robots, monitors, failed runs.
-- `build-robot`: create a robot for a new site or fix what one captures.
-- `build-table`: shape a robot's table and export it as CSV or JSON.
-- `qa-data`: check extracted data before anyone relies on it.
+- `scrape`: get data from a page. Decides between a one-time read and a dataset, and does the one-time read.
+- `scrape-dataset`: train or fix a robot, run it across many pages, shape its table and export it as CSV or JSON.
+- `qa-scraped-data`: check scraped data before anyone relies on it.
 
 ## Ground rules
 
