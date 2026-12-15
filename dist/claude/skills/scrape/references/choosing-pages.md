@@ -39,7 +39,7 @@ input names and limits above are what the templates had when this was written.
    robot's `loc` to the URL-set robot's `originUrl`.
 6. **Filter in the table, then hand over.** A formula column on the URL-set robot's list table
    keeps the matching URLs (by SKU, brand, category, language or a product-type path), and a
-   workflow sends them to robot B. See [list-and-detail.md](list-and-detail.md).
+   workflow sends them to robot B. See step 3 of [SKILL.md](../SKILL.md).
 
 ### Before sizing one
 

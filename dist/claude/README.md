@@ -13,9 +13,7 @@ watched for changes.
 | Skill | Use it for |
 |---|---|
 | `browse-ai` | Working with a workspace: reading data, running robots, monitors, failed runs |
-| `scrape` | Getting data from a page: a one-time read, or a handover to a dataset build |
-| `scrape-dataset` | Training or fixing a robot, running it across many pages, shaping and exporting its table |
-| `qa-scraped-data` | Checking scraped data before you rely on it |
+| `scrape` | Getting data from a page as a one-time read, or training or fixing a robot, running it across many pages, shaping and exporting its table |
 
 ## Install
 

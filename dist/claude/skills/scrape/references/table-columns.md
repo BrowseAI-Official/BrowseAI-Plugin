@@ -37,7 +37,9 @@ user's agreement first:
   files. `s3` and `googleDrive` send captured data outside Browse AI and a copy
   that reached them cannot be recalled. Use them only when the user asked for the
   data in their bucket or sheet.
-- **A deleted column's formula is not kept.** Save the formula before deleting.
+- **A deleted column's formula is not kept.** A request to delete a column is not
+  the yes: read the formula, show it to the user, and delete only after they
+  confirm, so they could add it back.
 
 Every write tool takes `reason` (one sentence saying why, with no personal data or
 credentials) and `model` (your exact model id, or `unknown`).
@@ -268,10 +270,8 @@ Then check the file itself, every time:
 An export made within about a minute of a table change can still use the previous
 configuration. If the file does not show your change, wait and export again.
 
-Row scoping, list tables, JSON, scheduled exports and anomaly review are in
-[exports.md](exports.md). The short version: **every task
-is appended, and re-running never replaces a row**, so decide which tasks an
-export covers with `taskFilter` and `groupByInputParameters`.
+**Every task is appended, and re-running never replaces a row**, so decide which
+tasks an export covers with `taskFilter` and `groupByInputParameters`.
 
 ## Do not edit the exported file
 
@@ -282,8 +282,7 @@ year, and a defect stays visible until it is really fixed. A hand fix disappears
 on the next export and hides the problem. The exception is when the user
 explicitly asks for a change to that specific file. Bad cell: fix the formula or
 the capture. Unwanted rows: scope the export. Wrong headings or order: rename or
-recreate the formula columns. Stray column: hide it. The full list is in
-[exports.md](exports.md#instead-of-editing-the-file).
+recreate the formula columns. Stray column: hide it.
 
 ## What a column means
 

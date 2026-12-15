@@ -8,21 +8,16 @@ description: >-
   website (prices, listings, jobs, reviews, directories, search results),
   wants a page watched for changes, mentions Browse AI, robots, monitors, bulk
   runs or credits, or asks why a Browse AI run failed. Start here before the
-  scrape, scrape-dataset and qa-scraped-data skills.
+  scrape skill.
 ---
 
 # Browse AI
 
 Browse AI turns a website into a table. A **robot** is trained once on a page and then extracts the
 same fields from that page, or from any page with the same layout, as often as needed. This skill
-covers how to work with a Browse AI workspace through the MCP server. Three sibling skills go
-deeper:
-
-| Skill | Use it for |
-|---|---|
-| `scrape` | Getting data from a page when it is not yet clear how: decides between a one-time read and a dataset, and does the one-time read |
-| `scrape-dataset` | Building a dataset: training or fixing a robot, running it across many pages, shaping the table's columns, exporting |
-| `qa-scraped-data` | Checking scraped data before anyone relies on it |
+covers how to work with a Browse AI workspace through the MCP server. The `scrape` skill goes
+deeper: a one-time read of a page, and building, fixing, running, shaping and exporting a robot
+and its table.
 
 ## Vocabulary
 
@@ -99,9 +94,11 @@ Reads are free. Most other tools visit a website, spend credits, create somethin
 running, or send data somewhere it cannot be recalled from. Before any of them:
 
 - **Say what it will do and what it will cost, then wait for a yes.** Estimate a run with the
-  robot's `estimateCreditUsage` field (pass the same `inputParameters` under `field_arguments`), and
-  compare it with spendable credits, which is `remainingCredits` minus `lockedCredits`. For a bulk
-  run or a monitor, multiply by the number of tasks or by the runs per month.
+  robot's `estimateCreditUsage` field. Its `inputParameters` argument, under `field_arguments`, is
+  an array with one object of inputs per task; `[{}]` is one task with the robot's default inputs.
+  Compare the `total` with spendable credits, which is `remainingCredits` minus `lockedCredits`.
+  For a bulk run, pass every input set or multiply one task by the number of tasks; for a monitor,
+  multiply one run by the runs per month.
 - **Scheduled things keep spending.** A monitor or a scheduled export runs until someone pauses or
   deletes it. State the schedule and the monthly cost when you create one.
 - **Deliveries cannot be recalled.** A task can call the robot's webhooks, sync its Google Sheets
@@ -131,13 +128,15 @@ behind a login the user does not own, say what the concern is before going furth
    you need.
 4. For more than a screenful of rows, export instead of paging: `browseai_create_data_table_export`
    with `destination: "local"`, then poll the robot's `dataTableExportsByIds` until `state` is done
-   and use `fileUrls`. See `scrape-dataset`.
+   and use `fileUrls`. See `scrape`.
 
 ## Run a robot
 
 - **Once:** `browseai_trigger_task` with `inputParameters`. Poll the task until `status` is
   `successful` or `failed`. A successful task with `failureReason: "noResults"` ran but found
-  nothing to capture.
+  nothing to capture. To try one of the user's robots on a page, run that robot with the page as
+  `originUrl`, never a page reader in its place, and switch its deliveries off unless the user
+  wants them.
 - **Many inputs:** `browseai_insert_queued_tasks`, one entry per set of inputs. For a long list,
   upload a JSON file with `browseai_get_bulk_run_upload_url` and pass its key. Follow progress with
   the `bulkRuns` operation, and control a run with `browseai_pause_bulk_run`,
@@ -166,23 +165,28 @@ to pause and resume. To see what changed, read the monitor's tasks: `robot.tasks
    costs credits.
 2. For a one-time read of one or two pages, use the `scrape` skill. It runs a prebuilt page
    reader and needs no training.
-3. For many pages with the same layout, or data to collect again later, build a robot. That is
-   the `scrape-dataset` skill. To list a site's pages, it uses the prebuilt sitemap robots; do
-   not train a robot on a sitemap.
+3. For many pages with the same layout, or data to collect again later, build a robot, also with
+   the `scrape` skill. To list a site's pages, it uses the prebuilt sitemap robots; do not train a
+   robot on a sitemap.
 
 ## When a run fails
 
 Read the task's `status`, `failureReason`, `userFriendlyError` and `errorStepIndex`.
 
+A failed task may have been retried automatically. When `retriedByTaskId` is set, the run's
+outcome is the retry's, not the failed attempt's: follow `retriedByTask` (it can be retried
+again) to the last attempt before saying whether a run failed, and report when that attempt
+finished. A task created a minute after a failed one is usually its retry, not a separate run.
+
 | `failureReason` | Usually means |
 |---|---|
-| `botDetection` | The site blocked the visit. Rerun once; `scrape-dataset` covers what to change when it keeps happening |
+| `botDetection` | The site blocked the visit. Rerun once; `scrape` covers what to change when it keeps happening |
 | `unavailable` | The page or site could not be reached. Check the URL in a browser before rerunning |
 | `noResults` | The page loaded and had nothing to capture: an empty search, a removed item, or a changed layout |
 | `unauthorized` | The page needs a login the robot does not have |
 | `networkError` | A connection problem on the way. Rerun once |
 
 If the same robot fails repeatedly on a page that loads in a browser, the layout probably changed
-and the robot needs retraining (`scrape-dataset`). If a tool itself misbehaves, returns a confusing
+and the robot needs retraining (`scrape`). If a tool itself misbehaves, returns a confusing
 error or lacks something you needed, send one `browseai_report_feedback` after you have finished
 trying, without personal data or customer content.

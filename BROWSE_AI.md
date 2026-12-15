@@ -10,9 +10,7 @@ Browse AI, robots, monitors, bulk runs or credits.
 ## Skills
 
 - `browse-ai`: start here. Workspaces, reading data, running robots, monitors, failed runs.
-- `scrape`: get data from a page. Decides between a one-time read and a dataset, and does the one-time read.
-- `scrape-dataset`: train or fix a robot, run it across many pages, shape its table and export it as CSV or JSON.
-- `qa-scraped-data`: check scraped data before anyone relies on it.
+- `scrape`: get data from a page. Decides between a one-time read and a dataset, and does either: train or fix a robot, run it across many pages, shape its table and export it as CSV or JSON.
 
 ## Ground rules
 

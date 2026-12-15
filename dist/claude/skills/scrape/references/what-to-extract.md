@@ -59,4 +59,3 @@ step out.
 
 A value that is published somewhere on a page but blank in the data is a
 defect only if it is published and reliably selectable under the rules above.
-The `qa-scraped-data` skill covers how to check and report that.

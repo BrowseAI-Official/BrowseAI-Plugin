@@ -23,7 +23,7 @@ const MARKETPLACE = "browse-ai";
 const MCP_SERVER = "browse-ai";
 const MCP_URL = "https://mcp.browse.ai/mcp";
 // Listed here, not read from skills/, so a skill that goes missing fails the check.
-const SKILLS = ["browse-ai", "qa-scraped-data", "scrape", "scrape-dataset"];
+const SKILLS = ["browse-ai", "scrape"];
 
 // Each client lists the commands that install the plugin and a `read` that
 // returns what the client then reports: { installed, skills, mcpUrl }.

@@ -22,7 +22,7 @@ Expect trouble with:
 |---|---|
 | The data sits behind a typed login | The preview reports a login wall. Tell the user the robot needs recording in the dashboard with their session |
 | The data needs typing into a search box or a form | Use the results URL as the origin instead. If no such URL exists, try `instructions`, then fall back to recording in the dashboard |
-| The value is on a detail page reached from a list | Two robots and a workflow. See [list-and-detail.md](list-and-detail.md) |
+| The value is on a detail page reached from a list | Two robots and a workflow. See step 3 of [SKILL.md](../SKILL.md) |
 | The value is inside a PDF | Not captured. See [what-to-extract.md](what-to-extract.md) |
 | The value is only in embedded JSON or a `<script>` blob | The trainer reads the rendered page, so it is not captured. Ask for the same value where the page displays it, or tell the user it is out of reach. For a one-time read of such a value, the `scrape` skill returns the page's raw HTML |
 | Lists nested inside lists | One level of list per robot. Split the inner list into its own robot |
