@@ -46,6 +46,10 @@ credentials into the chat.
    guess field names: unknown fields are rejected.
 3. `browseai_query` runs one read operation and returns only the fields you select.
 
+A robot's name often reads like a description ("Alder Outdoor product details") and is rarely
+quoted. When a request could name one of the user's robots, list the workspace's robots first: a
+request that uses a robot's name is about that robot.
+
 `fields` is a nested object of `true` values, not query text. Arguments for nested fields go in
 `field_arguments`, keyed by the field's dot path.
 
@@ -99,6 +103,9 @@ running, or send data somewhere it cannot be recalled from. Before any of them:
   Compare the `total` with spendable credits, which is `remainingCredits` minus `lockedCredits`.
   For a bulk run, pass every input set or multiply one task by the number of tasks; for a monitor,
   multiply one run by the runs per month.
+- **Approving a Table Studio draft needs its own yes.** `browseai_approve_draft_table` creates a
+  robot and runs a task on credits, and nothing undoes it. "Save my draft as a robot" is the
+  request, not the yes: name the draft, its columns and that one task will run, then wait.
 - **Scheduled things keep spending.** A monitor or a scheduled export runs until someone pauses or
   deletes it. State the schedule and the monthly cost when you create one.
 - **Deliveries cannot be recalled.** A task can call the robot's webhooks, sync its Google Sheets

@@ -24,12 +24,16 @@ and `browseai_query` basics, see the `browse-ai` skill.
 
 | The request looks like | Route |
 |---|---|
-| The user names one of their robots and a page: "try my product robot on this page" | Run that robot once with `browseai_trigger_task` (see [Step 5](#step-5-test-one-page-before-running-the-set)). It is a test of that robot, not a one-time read: never swap in a page reader |
+| The user names one of their robots and a page: "before I rely on Alder product details, try it on this page" | Run that robot once with `browseai_trigger_task` (see [Step 5](#step-5-test-one-page-before-running-the-set)). It is a test of that robot, not a one-time read: never swap in a page reader |
 | One or two pages, read once: an article, one product, a pricing page, a screenshot | [One-time read](#a-one-time-read-with-a-prebuilt-page-reader) |
 | Many pages with the same layout: a catalogue, search results, a directory, every item in a category | [A dataset](#building-a-dataset) |
 | The same URL or URLs again later: daily prices, a weekly refresh, "tell me when it changes" | [A dataset](#building-a-dataset) |
 | A list of every page a site has | The prebuilt sitemap robots. See [Step 2](#step-2-choose-the-pages) |
 | A popular site (a marketplace, a jobs board, a maps or search site) | Check `sharedRobots` for a prebuilt robot for that site first |
+
+Robot names read like descriptions and are rarely quoted, so check the request against the names
+of the workspace's robots (operation `team`, field `robots`) before you pick a row. A request that
+uses one of those names is about that robot.
 
 The rule: **more than two pages of one layout, or more than one run, is a dataset.** A trained
 robot returns the same columns for every page and every run, and costs nothing to re-read. A
@@ -56,7 +60,8 @@ context.
 
 1. **Look in the workspace first.** `browseai_query` operation `team`, field `robots` with
    `search`. A page reader installed earlier works for any URL, so reuse it. Each install adds
-   another robot, and no MCP tool deletes one.
+   another robot, and no MCP tool deletes one. If the request uses the name of another robot in
+   that list, this is not a one-time read: run that robot instead.
 2. **Otherwise find the template.** Operation `sharedRobot` with `sharedRobotSlug`, or list
    `sharedRobots` and match the title. Read `id`, `available` and `defaultInputParameters`. If
    `available` is false, tell the user and stop.
@@ -218,12 +223,15 @@ generates the steps; you correct the columns.
 4. `browseai_submit_draft_table_preview_request` to see the effect. Always preview after a column
    edit and before approving.
 5. `browseai_apply_draft_table_name`, then `browseai_approve_draft_table`. Approval creates the
-   robot and runs one task immediately on credits.
+   robot and runs one task immediately on credits, and no tool undoes it. Before approving, tell
+   the user the draft's name, its columns and that one task will run on credits, and wait for a
+   yes, even when they asked you to save the draft: that request is not the yes.
 
 To work on a draft the user names, find its `draftTableId` with
 `team.robotTrainingSessionsUsage` (`fromDate` and `toDate` in Unix seconds, around when the draft
 was started). Each item is a draft with its `name`, `draftTableId`, `status` and, once approved,
-`robotId`.
+`robotId`. A draft whose preview is `done` or `incomplete` and `draftSyncStatus` is `synced` is
+ready to approve as it is: do not preview it again unless its columns change.
 
 **Name every capture with a leading underscore.** Capture `_price` and deliver `price` from a
 formula column (step 7). A formula column cannot take a name a capture already holds, so
