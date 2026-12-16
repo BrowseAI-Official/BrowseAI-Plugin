@@ -1,6 +1,6 @@
 {
   "name": "browse-ai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Browse AI tools for GitHub Copilot: an MCP server for extracting and monitoring data from any website, running robots in bulk, and exporting the results.",
   "author": {
     "name": "Browse AI",
