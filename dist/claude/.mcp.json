@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "browse-ai": {
+      "type": "http",
+      "url": "https://mcp.browse.ai/mcp",
+      "headers": {
+        "X-Source-Name": "claude-directory-plugin",
+        "X-Source-Version": "0.1.0"
+      }
+    }
+  }
+}

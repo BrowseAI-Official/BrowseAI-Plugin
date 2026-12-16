@@ -17,12 +17,11 @@
     "web-monitoring",
     "mcp"
   ],
-  "skills": "./skills/",
   "mcpServers": "./agents/codex/.mcp.json",
   "interface": {
     "displayName": "Browse AI",
-    "shortDescription": "Browse AI skills and MCP tools for Codex",
-    "longDescription": "Official Browse AI plugin for Codex. Includes agent skills for building robots, shaping their tables and checking extracted data, plus the Browse AI MCP server for running robots, monitors, bulk runs and exports on your own workspace directly from Codex.",
+    "shortDescription": "Browse AI MCP tools for Codex",
+    "longDescription": "Official Browse AI plugin for Codex. Connects the Browse AI MCP server so Codex can build and fix robots, shape their tables, and run robots, monitors, bulk runs and exports on your own workspace.",
     "developerName": "Browse AI",
     "category": "Data & Analytics",
     "capabilities": [

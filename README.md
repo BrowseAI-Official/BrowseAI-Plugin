@@ -1,12 +1,6 @@
 # Browse AI Agent Plugin
 
-Official [Browse AI](https://www.browse.ai) plugin for Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other AI agents (see [Agents supported](#agents-supported)). Install it when your agent needs data from a website. It gives the agent:
-
-- the Browse AI MCP server (`https://mcp.browse.ai/mcp`) to read your workspace, run robots once or in bulk, set up monitors that report page changes, and export what was captured
-- the `browse-ai` skill: how to work with a workspace, read data, run robots and diagnose failed runs
-- the `build-robot` skill: create a robot for a new site, or fix what an existing robot captures
-- the `build-table` skill: shape a robot's table into the columns you want and export it as CSV or JSON
-- the `qa-data` skill: check extracted data before you rely on it
+Official [Browse AI](https://www.browse.ai) plugin for Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other AI agents (see [Agents supported](#agents-supported)). Install it when your agent needs data from a website. It gives the agent the Browse AI MCP server (`https://mcp.browse.ai/mcp`), to read your workspace, train and fix robots, run them once or in bulk, set up monitors that report page changes, and export what was captured. The server's instructions and tool descriptions tell the agent how to use it, so the plugin ships no skills.
 
 ## Getting started
 
@@ -20,7 +14,6 @@ Install the plugin from your agent's plugin marketplace, or with the command for
 | Gemini CLI | `gemini extensions install https://github.com/BrowseAI-Official/BrowseAI-Plugin` |
 | Cursor | Install **Browse AI** from the Cursor Marketplace |
 | Any of the above, plus Grok Build, Kimi Code and VS Code | `npx plugins add BrowseAI-Official/BrowseAI-Plugin` |
-| Skills only, any agent that reads `SKILL.md` | `npx skills add BrowseAI-Official/BrowseAI-Plugin` |
 
 On Claude Code older than 2.1.275, add the marketplace first with `/plugin marketplace add BrowseAI-Official/BrowseAI-Plugin`, then run `/plugin install browse-ai@browse-ai`.
 
@@ -36,7 +29,7 @@ If you already added the Browse AI MCP server by hand, remove it after installin
 - "Why did last night's run fail?"
 - "Check this export for missing rows and broken values before I load it."
 
-Running a robot visits the target website and spends your workspace's credits. The skills tell the agent to estimate the cost and ask you before it runs anything, creates a monitor, or sends data to an integration.
+Running a robot visits the target website and spends your workspace's credits. The MCP server tells the agent to say what each write did and what it cost, and to ask you first when a request is unclear or would cost more than you are likely to expect.
 
 ## Agents supported
 
@@ -58,7 +51,6 @@ Running a robot visits the target website and spends your workspace's credits. T
 
 Shared across all agents:
 
-- `skills/`: the skill files every surface loads
 - `assets/`: the logo used in marketplace listings
 - `BROWSE_AI.md`: the context file the Gemini CLI extension loads
 

@@ -1,7 +1,7 @@
 {
   "name": "browse-ai",
   "version": "0.1.0",
-  "description": "Official Browse AI plugin in the vendor-neutral Open Plugin format with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "description": "Official Browse AI plugin in the vendor-neutral Open Plugin format with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
   "author": {
     "name": "Browse AI",
     "url": "https://www.browse.ai"
@@ -20,6 +20,5 @@
     "no-code",
     "mcp"
   ],
-  "skills": "./skills/",
   "mcpServers": "./agents/open-plugin/.mcp.json"
 }

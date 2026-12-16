@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   consistency:
-    name: Manifests, MCP configs and skills agree
+    name: Manifests and MCP configs agree
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,15 +25,6 @@ jobs:
       - name: Validate repository
         run: node scripts/validate.mjs
 
-      - name: Run skill script tests
-        run: |
-          shopt -s globstar nullglob
-          tests=(skills/**/*.test.ts skills/**/*.test.mjs)
-          if [ ${#tests[@]} -eq 0 ]; then
-            echo "No skill script tests found."
-          else
-            node --test "${tests[@]}"
-          fi
 
   claude:
     name: Claude Code plugin and marketplace manifests
@@ -47,3 +38,6 @@ jobs:
 
       - name: Validate with the Claude Code CLI
         run: npx -y @anthropic-ai/claude-code plugin validate .
+
+      - name: Validate the folder submitted to Anthropic's directory
+        run: npx -y @anthropic-ai/claude-code plugin validate dist/claude --profile directory
