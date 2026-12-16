@@ -120,9 +120,6 @@ running, or send data somewhere it cannot be recalled from. Before any of them:
 - **A missing tool means no permission.** If a tool named in these skills is not in your tool list,
   the connection does not grant it. Tell the user; do not look for another route.
 
-Only collect data the user is entitled to collect. If a request targets personal data or a site
-behind a login the user does not own, say what the concern is before going further.
-
 ## Get data from a robot that already exists
 
 1. Find the robot: `team` with `robots`, using the `search` argument on `robots` when the workspace
@@ -135,7 +132,7 @@ behind a login the user does not own, say what the concern is before going furth
    you need.
 4. For more than a screenful of rows, export instead of paging: `browseai_create_data_table_export`
    with `destination: "local"`, then poll the robot's `dataTableExportsByIds` until `state` is done
-   and use `fileUrls`. See `scrape`.
+   and use `fileUrls`. The `scrape` skill covers exports in full.
 
 ## Run a robot
 
@@ -187,13 +184,13 @@ finished. A task created a minute after a failed one is usually its retry, not a
 
 | `failureReason` | Usually means |
 |---|---|
-| `botDetection` | The site blocked the visit. Rerun once; `scrape` covers what to change when it keeps happening |
+| `botDetection` | The site blocked the visit. Rerun once; the `scrape` skill covers what to change when it keeps happening |
 | `unavailable` | The page or site could not be reached. Check the URL in a browser before rerunning |
 | `noResults` | The page loaded and had nothing to capture: an empty search, a removed item, or a changed layout |
 | `unauthorized` | The page needs a login the robot does not have |
 | `networkError` | A connection problem on the way. Rerun once |
 
 If the same robot fails repeatedly on a page that loads in a browser, the layout probably changed
-and the robot needs retraining (`scrape`). If a tool itself misbehaves, returns a confusing
+and the robot needs retraining, which the `scrape` skill covers. If a tool itself misbehaves, returns a confusing
 error or lacks something you needed, send one `browseai_report_feedback` after you have finished
 trying, without personal data or customer content.
