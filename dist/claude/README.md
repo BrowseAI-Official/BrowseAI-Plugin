@@ -8,7 +8,7 @@ watched for changes.
 
 - **The Browse AI connector** (`https://mcp.browse.ai/mcp`). Claude can read your workspace, run
   robots once or in bulk, set up monitors that report page changes, and export what was captured.
-- **Four skills** that teach Claude how to use it well:
+- **Two skills** that teach Claude how to use it well:
 
 | Skill | Use it for |
 |---|---|

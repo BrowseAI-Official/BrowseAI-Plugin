@@ -24,7 +24,7 @@ node --test skills/**/*.test.ts
 
 Skill scripts and their tests are TypeScript that Node runs directly, so use Node 22.18 or later.
 
-CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity from the checkout and checks that each one registered the four skills and the MCP server. To run that for one client whose CLI is on your `PATH`:
+CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity from the checkout and checks that each one registered the two skills and the MCP server. To run that for one client whose CLI is on your `PATH`:
 
 ```bash
 node scripts/test-install.mjs claude
@@ -46,7 +46,7 @@ Test on each surface you changed, from a checkout of this repository.
 | Antigravity | `agy plugin validate . && agy plugin install .` |
 | Grok Build | `grok plugin validate .` |
 
-In each one, confirm that the four skills are listed, that the `browse-ai` MCP server connects and asks you to sign in, and that a read such as "list my Browse AI workspaces" works.
+In each one, confirm that the two skills are listed, that the `browse-ai` MCP server connects and asks you to sign in, and that a read such as "list my Browse AI workspaces" works.
 
 ## Releases
 

@@ -1,7 +1,7 @@
 # Browse AI
 
 This extension connects you to the user's Browse AI workspace through the `browse-ai` MCP server
-(tools named `browseai_*`) and ships four skills. Browse AI turns a website into structured data
+(tools named `browseai_*`) and ships two skills. Browse AI turns a website into structured data
 with robots that can be run once, in bulk, or on a schedule that reports changes.
 
 Use it whenever the user needs data from a website, wants a page watched for changes, or mentions
