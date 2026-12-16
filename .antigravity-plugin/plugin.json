@@ -2,7 +2,7 @@
   "name": "browse-ai",
   "displayName": "Browse AI",
   "version": "0.1.0",
-  "description": "Official Browse AI plugin for Antigravity with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "description": "Official Browse AI plugin for Antigravity with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Build a Browse AI robot that extracts every product name, price and URL from this category page",

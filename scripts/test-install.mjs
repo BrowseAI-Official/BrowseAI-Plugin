@@ -22,11 +22,9 @@ const PLUGIN = "browse-ai";
 const MARKETPLACE = "browse-ai";
 const MCP_SERVER = "browse-ai";
 const MCP_URL = "https://mcp.browse.ai/mcp";
-// Listed here, not read from skills/, so a skill that goes missing fails the check.
-const SKILLS = ["browse-ai", "build-robot", "build-table", "qa-data"];
 
 // Each client lists the commands that install the plugin and a `read` that
-// returns what the client then reports: { installed, skills, mcpUrl }.
+// returns what the client then reports: { installed, mcpUrl }.
 // Every command comes from the vendor's documentation or the CLI's own --help.
 const clients = {
   claude: {
@@ -36,11 +34,8 @@ const clients = {
     ],
     read() {
       const plugin = json("claude", "plugin", "list", "--json").find((p) => p.id === `${PLUGIN}@${MARKETPLACE}`);
-      // `plugin details` has no --json; its inventory line reads "Skills (4)  a, b, c, d".
-      const details = run("claude", "plugin", "details", `${PLUGIN}@${MARKETPLACE}`);
       return {
         installed: plugin?.enabled === true,
-        skills: /^\s*Skills \(\d+\)\s+(.+)$/m.exec(details)?.[1].split(/,\s*/) ?? [],
         mcpUrl: plugin?.mcpServers?.[MCP_SERVER]?.url,
       };
     },
@@ -54,12 +49,8 @@ const clients = {
     read() {
       const plugin = json("codex", "plugin", "list", "--json").installed.find((p) => p.name === PLUGIN);
       const server = json("codex", "mcp", "list", "--json").find((s) => s.name === MCP_SERVER);
-      // Codex has no skill listing command. This prints the context a session
-      // would start with, where plugin skills appear as "<plugin>:<skill>".
-      const context = run("codex", "debug", "prompt-input");
       return {
         installed: plugin?.installed === true && plugin.enabled === true,
-        skills: SKILLS.filter((skill) => context.includes(`${PLUGIN}:${skill}:`)),
         mcpUrl: server?.transport?.url,
       };
     },
@@ -74,7 +65,6 @@ const clients = {
       const server = extension?.mcpServers?.[MCP_SERVER];
       return {
         installed: extension?.isActive === true,
-        skills: (extension?.skills ?? []).map((skill) => skill.name),
         mcpUrl: server?.url ?? server?.httpUrl,
       };
     },
@@ -87,11 +77,9 @@ const clients = {
     ],
     read() {
       const plugin = json("copilot", "plugin", "list", "--json").find((p) => p.name === PLUGIN);
-      const skills = json("copilot", "skill", "list", "--json").filter((s) => s.source === "plugin" && s.enabled);
       const server = json("copilot", "mcp", "list", "--json").mcpServers?.[MCP_SERVER];
       return {
         installed: plugin?.enabled === true,
-        skills: skills.map((skill) => skill.name),
         mcpUrl: server?.sourcePlugin === PLUGIN ? server.url : undefined,
       };
     },
@@ -105,7 +93,6 @@ const clients = {
       const fromPlugin = (item) => item.source?.plugin_name === PLUGIN;
       return {
         installed: plugin?.enabled === true && plugin.trusted === true,
-        skills: config.skills.filter(fromPlugin).map((skill) => skill.name),
         mcpUrl: config.mcpServers.find((s) => s.name === MCP_SERVER && fromPlugin(s))?.target,
       };
     },
@@ -123,7 +110,6 @@ const clients = {
       const config = registered ? JSON.parse(readFileSync(join(plugin.path, "mcp_config.json"), "utf8")) : {};
       return {
         installed: plugin?.enabled === true,
-        skills: plugin?.skills ?? [],
         mcpUrl: config.mcpServers?.[key]?.serverUrl,
       };
     },
@@ -190,9 +176,6 @@ try {
 
   const state = client.read();
   check(state.installed, `plugin ${PLUGIN} is installed and enabled`);
-  for (const skill of SKILLS) {
-    check(state.skills.includes(skill), `skill ${skill} is registered`, `registered: ${state.skills.join(", ") || "none"}`);
-  }
   check(state.mcpUrl === MCP_URL, `MCP server ${MCP_SERVER} is registered at ${MCP_URL}`, `found: ${state.mcpUrl}`);
 } catch (error) {
   if (error.message !== "stopped") check(false, "the client's output has the expected shape", error.stack);

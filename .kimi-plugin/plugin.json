@@ -1,7 +1,7 @@
 {
   "name": "browse-ai",
   "version": "0.1.0",
-  "description": "Official Browse AI plugin for Kimi Code with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "description": "Official Browse AI plugin for Kimi Code with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
   "author": {
     "name": "Browse AI",
     "url": "https://www.browse.ai"
@@ -21,7 +21,6 @@
     "no-code",
     "mcp"
   ],
-  "skills": "./skills/",
   "mcpServers": {
     "browse-ai": {
       "type": "http",
@@ -34,7 +33,7 @@
   },
   "interface": {
     "displayName": "Browse AI",
-    "shortDescription": "Browse AI skills and MCP tools for Kimi Code",
+    "shortDescription": "Browse AI MCP tools for Kimi Code",
     "developerName": "Browse AI",
     "websiteURL": "https://www.browse.ai"
   }

@@ -1,6 +1,6 @@
 # Contributing
 
-Read [AGENTS.md](AGENTS.md) first. It has the repository layout and the rules for manifests and skills.
+Read [AGENTS.md](AGENTS.md) first. It has the repository layout and the rules for manifests.
 
 ## Check your change
 
@@ -12,15 +12,13 @@ node scripts/validate.mjs
 claude plugin validate .
 ```
 
-The first command checks that every manifest, MCP config and skill agrees with the others and that skill links resolve. The second validates the Claude Code plugin and marketplace manifests. CI runs both on every pull request, along with the tests for skill scripts:
-
 ```bash
-node --test skills/**/*.test.ts
+node scripts/build-claude-directory.mjs
 ```
 
-Skill scripts and their tests are TypeScript that Node runs directly, so use Node 22.18 or later.
+The first command checks that every manifest and MCP config agrees with the others. The second validates the Claude Code plugin and marketplace manifests. The third regenerates `dist/claude/`, the folder submitted to Anthropic's plugin directory. Run it after changing the Claude manifest, the Claude MCP config or the logo, and commit the result. The first command fails while that folder is stale. CI runs the first two on every pull request.
 
-CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity from the checkout and checks that each one registered the four skills and the MCP server. To run that for one client whose CLI is on your `PATH`:
+CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity from the checkout and checks that each one registered the MCP server. To run that for one client whose CLI is on your `PATH`:
 
 ```bash
 node scripts/test-install.mjs claude
@@ -42,7 +40,7 @@ Test on each surface you changed, from a checkout of this repository.
 | Antigravity | `agy plugin validate . && agy plugin install .` |
 | Grok Build | `grok plugin validate .` |
 
-In each one, confirm that the four skills are listed, that the `browse-ai` MCP server connects and asks you to sign in, and that a read such as "list my Browse AI workspaces" works.
+In each one, confirm that the `browse-ai` MCP server connects and asks you to sign in, and that a read such as "list my Browse AI workspaces" works.
 
 ## Releases
 

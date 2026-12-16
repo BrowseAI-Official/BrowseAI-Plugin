@@ -1,14 +1,13 @@
 {
   "name": "browse-ai",
   "version": "0.1.0",
-  "description": "Official Browse AI plugin for Grok Build with bundled Browse AI skills and MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
+  "description": "Official Browse AI plugin for Grok Build with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
   "author": {
     "name": "Browse AI",
     "url": "https://www.browse.ai"
   },
   "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
   "license": "MIT",
-  "skills": "./skills/",
   "mcpServers": "./agents/grok/mcp.json",
   "keywords": [
     "browse-ai",

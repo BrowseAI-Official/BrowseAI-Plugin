@@ -40,7 +40,7 @@ jobs:
             .grok-plugin/ .antigravity-plugin/ .github/plugin/ .plugin/ \
             .agents/plugins/ agents/ \
             gemini-extension.json mcp_config.json server.json BROWSE_AI.md \
-            skills/ assets/ README.md LICENSE
+            assets/ README.md LICENSE
 
       - name: Upload release asset
         if: ${{ steps.release.outputs.release_created }}

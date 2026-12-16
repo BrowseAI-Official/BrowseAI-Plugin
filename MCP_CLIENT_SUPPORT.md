@@ -80,9 +80,9 @@ Dynamic Client Registration is deprecated in 2026-07-28 in favour of Client ID M
 ## What this means for this plugin
 
 - **Tool names.** With this plugin's names, the prefix is 14 characters in Gemini CLI (`mcp_browse-ai_`), 16 in Kimi Code (`mcp__browse-ai__`) and 18 in Antigravity (`mcp_browse-ai_mcp_`). A tool name longer than 46 characters therefore goes over the limit in at least one of them. At the time of writing, the longest Browse AI tool names are 53 characters and five are over 46. Gemini CLI and Kimi Code shorten such names. Antigravity's `agy plugin validate` reports them, and they may not load there.
-- **Asking before spending.** Elicitation is missing in Gemini CLI and Kimi Code, so the skills ask for consent in the conversation and do not depend on it.
-- **Long work.** Only Claude Code documents full support for the Tasks extension, and default timeouts go as low as 30 to 60 seconds. A tool call that starts a robot should return quickly and let the agent read the result later, which is how the skills describe it.
-- **Prompts and resources.** Codex, Kimi Code and VS Code's default harness do not surface MCP prompts, and resource support is uneven. The skills carry the workflows for that reason.
+- **Asking before spending.** Elicitation is missing in Gemini CLI and Kimi Code, so the server's instructions have the agent ask in the conversation and do not depend on it.
+- **Long work.** Only Claude Code documents full support for the Tasks extension, and default timeouts go as low as 30 to 60 seconds. A tool call that starts a robot should return quickly and let the agent read the result later.
+- **Prompts and resources.** Codex, Kimi Code and VS Code's default harness do not surface MCP prompts, and resource support is uneven. The server's instructions and tool descriptions carry the workflows for that reason.
 - **Server instructions.** Most clients pass them to the model. Claude Code reads the first 4,096 characters.
 - **Authorization.** Every client can register dynamically. Five also support Client ID Metadata Documents, which is where the specification is heading, so the server should accept both.
 - **Protocol revision.** Codex offers 2025-06-18 by default, and Gemini CLI and Kimi Code stop at 2025-11-25. The server has to keep answering the older handshake alongside 2026-07-28.
