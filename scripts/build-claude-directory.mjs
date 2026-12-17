@@ -16,11 +16,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OUTPUT_DIRECTORY = "dist/claude";
-export const SOURCE_NAME = "claude-directory-plugin";
 
 const ICON_PATH = ".claude-plugin/icon.png";
 const MCP_CONFIG_PATH = ".mcp.json";
-const MCP_SERVER_KEY = "browse-ai";
 
 const isRunDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isRunDirectly) main();
@@ -71,7 +69,7 @@ export function expectedFiles() {
 
   files.set(".claude-plugin/plugin.json", toJson(directoryManifest()));
   files.set(ICON_PATH, readFileSync(join(ROOT, rootManifest().icon)));
-  files.set(MCP_CONFIG_PATH, toJson(directoryMcpConfig()));
+  files.set(MCP_CONFIG_PATH, toJson(readJson(rootManifest().mcpServers)));
   files.set("README.md", readFileSync(join(ROOT, "scripts/claude-directory/README.md")));
   files.set("LICENSE", readFileSync(join(ROOT, "LICENSE")));
   return files;
@@ -80,14 +78,6 @@ export function expectedFiles() {
 // The root manifest, with the icon and the MCP config where the directory reads them.
 function directoryManifest() {
   return { ...rootManifest(), icon: `./${ICON_PATH}`, mcpServers: `./${MCP_CONFIG_PATH}` };
-}
-
-// The Claude MCP config under its own source name, so installs from the
-// directory can be told apart from installs of this repository.
-function directoryMcpConfig() {
-  const config = readJson(rootManifest().mcpServers);
-  config.mcpServers[MCP_SERVER_KEY].headers["X-Source-Name"] = SOURCE_NAME;
-  return config;
 }
 
 function rootManifest() {

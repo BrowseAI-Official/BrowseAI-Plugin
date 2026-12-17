@@ -48,8 +48,8 @@ Run this for a client (`claude`, `codex`, `gemini`, `copilot`, `grok` or `antigr
 - Keep the plugin name `browse-ai` and the MCP server key `browse-ai`. Installed copies are keyed by them, so a rename needs a migration plan.
 - Do not move `agents/`, the vendor manifest directories or the root `mcp_config.json`, and do not replace them with a symlink or submodule. Marketplace installs copy the plugin into a local cache, so anything outside the plugin root is lost.
 - When a description, keyword or URL changes, change it in every manifest.
-- Do not edit version numbers by hand. release-please bumps every manifest and every `X-Source-Version` header from `release-please-config.json`. A new file that carries a version must be added there and to `scripts/validate.mjs`.
-- Every MCP config sends `X-Source-Name` (which surface the install came from) and `X-Source-Version`. Keep one distinct source name per MCP config, and never declare a name that no install can send.
+- Do not edit version numbers by hand. release-please bumps every manifest from `release-please-config.json`. A new file that carries a version must be added there and to `scripts/validate.mjs`.
+- MCP configs send no custom headers. The server identifies the client from its OAuth client and its `initialize` request.
 - Use Conventional Commits. `feat:` and `fix:` produce a release; `docs:`, `chore:` and `ci:` do not.
 
 ## Vendor quirks
@@ -61,7 +61,7 @@ Each of these was found by running the client, and each cost a failed install or
 | Codex | Reads request headers from `http_headers`. It ignores `headers` without a warning |
 | Gemini CLI | Wants `url` with `"type": "http"`. `httpUrl` still loads but is deprecated |
 | Antigravity | Loads `mcp_config.json` from the plugin root, with `serverUrl` and the server key `mcp`. `agy plugin validate --strict` warns that `AGENTS.md` is not loaded as a rule, which is intended |
-| Copilot CLI | Reads `.plugin/plugin.json` before `.github/plugin/plugin.json`, so both manifests point at `agents/open-plugin/.mcp.json` and Copilot installs send the `open-plugin` source name |
+| Copilot CLI | Reads `.plugin/plugin.json` before `.github/plugin/plugin.json`, so both manifests point at `agents/open-plugin/.mcp.json` |
 | Claude Code | `claude plugin marketplace add` takes an absolute path or one that starts with `./`. A bare `.` is rejected |
 | Anthropic's directory | It scans every file in the submitted folder and refuses `CLAUDE.md` and `AGENTS.md` files, scripts that read environment variables, and workflow files that download and run code. That is why it gets `dist/claude/` and not the repository root. It wants the icon at `.claude-plugin/icon.png` |
 | Cursor, Kimi Code, VS Code | No command installs a plugin without a sign-in or a terminal UI, so `scripts/test-install.mjs` cannot cover them |
@@ -86,5 +86,5 @@ Then:
 
 1. Add only the adapter files that vendor requires, around the existing layout. Reuse `assets/`.
 2. Keep the manifest thin: vendor metadata and a pointer to the vendor's MCP config.
-3. Add the manifest's `version` and any `X-Source-Version` header to `release-please-config.json`, and the files to `scripts/validate.mjs` and to the archive in `.github/workflows/release.yml`.
+3. Add the manifest's `version` to `release-please-config.json`, and the files to `scripts/validate.mjs` and to the archive in `.github/workflows/release.yml`.
 4. Add the vendor to the tables in `README.md` and `PUBLISHING.md`.

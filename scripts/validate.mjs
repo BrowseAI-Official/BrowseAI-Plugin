@@ -76,7 +76,7 @@ for (const file of manifests) {
   }
 }
 
-// 2. MCP configs: one server per file, the same URL everywhere, version header in step.
+// 2. MCP configs: one server per file, the same URL everywhere.
 for (const [file, pick] of mcpConfigs) {
   const json = readJson(file);
   if (!json) continue;
@@ -88,11 +88,6 @@ for (const [file, pick] of mcpConfigs) {
   const server = servers[0];
   const url = server.url ?? server.httpUrl ?? server.serverUrl;
   if (url !== MCP_URL) error(file, `MCP URL is "${url}", expected "${MCP_URL}"`);
-  // Codex reads request headers from "http_headers" and ignores "headers".
-  const sourceVersion = (server.headers ?? server.http_headers)?.["X-Source-Version"];
-  if (sourceVersion !== undefined && sourceVersion !== version) {
-    error(file, `X-Source-Version is "${sourceVersion}", expected "${version}"`);
-  }
 }
 
 // 3. Marketplace files list this plugin from the repo root.
@@ -122,10 +117,8 @@ if (releaseConfig) {
   const versioned = [
     ...manifests,
     "server.json",
-    ...mcpConfigs.map(([file]) => file),
-    // The generated copies carry a version too, and a release must not leave them stale.
+    // The generated copy carries a version too, and a release must not leave it stale.
     `${OUTPUT_DIRECTORY}/.claude-plugin/plugin.json`,
-    `${OUTPUT_DIRECTORY}/.mcp.json`,
   ];
   for (const file of new Set(versioned)) {
     if (!bumped.has(file)) error("release-please-config.json", `extra-files does not list ${file}`);

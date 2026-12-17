@@ -53,6 +53,6 @@ In each one, confirm that the `browse-ai` MCP server connects and asks you to si
 | `feat!:` or a `BREAKING CHANGE` footer | Minor bump while below 1.0, major after |
 | `docs:`, `chore:`, `refactor:`, `ci:` and the rest | No release |
 
-Merging the release pull request creates the tag and GitHub release, and the workflow attaches `browse-ai-plugin.tar.gz`. Version numbers in every manifest and every `X-Source-Version` header are bumped for you. Do not edit them, or `.release-please-manifest.json`, by hand.
+Merging the release pull request creates the tag and GitHub release, and the workflow attaches `browse-ai-plugin.tar.gz`. Version numbers in every manifest are bumped for you. Do not edit them, or `.release-please-manifest.json`, by hand.
 
 A release updates everyone who installed from this repository. Marketplaces that review each version (see [PUBLISHING.md](PUBLISHING.md)) need the new version submitted or approved separately.

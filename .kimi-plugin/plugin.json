@@ -24,11 +24,7 @@
   "mcpServers": {
     "browse-ai": {
       "type": "http",
-      "url": "https://mcp.browse.ai/mcp",
-      "headers": {
-        "X-Source-Name": "kimi-plugin",
-        "X-Source-Version": "0.2.0"
-      }
+      "url": "https://mcp.browse.ai/mcp"
     }
   },
   "interface": {

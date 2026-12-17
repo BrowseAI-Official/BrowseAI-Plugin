@@ -58,53 +58,8 @@
         },
         {
           "type": "json",
-          "path": "agents/claude/.mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "agents/codex/.mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].http_headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "agents/cursor/mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "agents/grok/mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "agents/open-plugin/.mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": ".kimi-plugin/plugin.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "gemini-extension.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
-          "path": "mcp_config.json",
-          "jsonpath": "$.mcpServers.mcp.headers[\"X-Source-Version\"]"
-        },
-        {
-          "type": "json",
           "path": "dist/claude/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
-        },
-        {
-          "type": "json",
-          "path": "dist/claude/.mcp.json",
-          "jsonpath": "$.mcpServers[\"browse-ai\"].headers[\"X-Source-Version\"]"
         }
       ]
     }
