@@ -1,7 +1,7 @@
 {
   "name": "browse-ai",
   "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "contextFileName": "BROWSE_AI.md",
   "mcpServers": {
     "browse-ai": {
