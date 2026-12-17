@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.0...browse-ai-v0.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* describe what the MCP server's tools can change ([3d6ea0c](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/3d6ea0c54a0cf7ccc4223a07d82236a4e81a157a))
+* drop the X-Source headers and describe what the MCP tools can change ([677ee22](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/677ee227e6c1c470c14959cf0021bc38d09a0e1a))
+* stop sending X-Source-Name and X-Source-Version ([f569bba](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/f569bba730c4ef6119d11bb638767f18732c2857))
+
 ## [0.2.0](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.1.0...browse-ai-v0.2.0) (2026-12-16)
 
 
