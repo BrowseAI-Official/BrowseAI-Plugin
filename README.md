@@ -34,12 +34,16 @@ If you already added the Browse AI MCP server by hand, remove it after installin
 Reading your workspace changes nothing and costs nothing. The MCP server can also make these changes in the Browse AI workspaces you sign in to, where your role in the workspace allows them:
 
 - **Spend credits.** Running a robot, rerunning tasks, starting a bulk run, saving a robot from a draft, adding a prebuilt robot, and creating or changing a monitor or a workflow visit websites and spend your workspace's credits. Monitors and workflows keep spending on their schedule until you pause or delete them. Training a robot with AI uses your plan's AI allowance, then credits. The server cannot buy credits, change your plan, or see payment details.
-- **Send data.** It exports a robot's data to a download link, or to the Amazon S3 bucket or Google Sheets already connected to that robot, once or on a schedule. A run also starts the webhooks, Google Sheets and Airtable syncs that you set up for the robot in the dashboard. Monitors email you when the data changes. The agent can also send Browse AI a report about a tool that failed or is missing. It cannot set up new integrations.
+- **Send data.** It exports a robot's data to a download link, or to the Amazon S3 bucket or Google Sheets already connected to that robot, once or on a schedule. A run also starts the webhooks, Google Sheets and Airtable syncs that you set up for the robot in the dashboard. Monitors email you when the data changes. It cannot set up new integrations.
 - **Delete.** It deletes monitors, scheduled exports, workflows and formula columns, removes columns from a draft robot, and stops a bulk run, which cancels its remaining tasks. These cannot be undone. It cannot delete robots, tasks or captured data.
 - **Change settings.** A robot's name, the country it runs from, its default inputs and its table columns, and your own notification settings.
 - **Change access.** Nothing. It cannot invite or remove members, change roles, create API keys or change workspace settings, and it does not publish anything.
 
 The MCP server tells the agent to say what each change did and what it cost, and to ask you first when a request is unclear or would cost more than you are likely to expect.
+
+## What your agent sends Browse AI
+
+Each tool call includes a one-sentence reason and the AI model's name, never your messages. Browse AI stores them with each change, so your team can see why an agent changed your workspace. Your agent may also send a short report when a tool fails or is missing something.
 
 ## Agents supported
 

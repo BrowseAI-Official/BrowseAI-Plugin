@@ -36,8 +36,7 @@ in the Browse AI workspaces you sign in to, where your role in the workspace all
 - **Send data.** It exports a robot's data to a download link, or to the Amazon S3 bucket or Google
   Sheets already connected to that robot, once or on a schedule. A run also starts the webhooks,
   Google Sheets and Airtable syncs that you set up for the robot in the dashboard. Monitors email you
-  when the data changes. The connector can also send Browse AI a report about a tool that failed or
-  is missing. It cannot set up new integrations.
+  when the data changes. It cannot set up new integrations.
 - **Delete.** It deletes monitors, scheduled exports, workflows and formula columns, removes columns
   from a draft robot, and stops a bulk run, which cancels its remaining tasks. These cannot be
   undone. It cannot delete robots, tasks or captured data.
@@ -48,6 +47,12 @@ in the Browse AI workspaces you sign in to, where your role in the workspace all
 
 Claude tells you what each change did and what it cost, and asks first when a request is unclear or
 would cost more than you are likely to expect.
+
+## What Claude sends Browse AI
+
+Each tool call includes a one-sentence reason and the AI model's name, never your messages. Browse AI
+stores them with each change, so your team can see why an agent changed your workspace. Claude may
+also send a short report when a tool fails or is missing something.
 
 ## Help
 
