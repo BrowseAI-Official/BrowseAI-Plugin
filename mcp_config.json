@@ -1,11 +1,7 @@
 {
   "mcpServers": {
     "mcp": {
-      "serverUrl": "https://mcp.browse.ai/mcp",
-      "headers": {
-        "X-Source-Name": "antigravity-plugin",
-        "X-Source-Version": "0.2.0"
-      }
+      "serverUrl": "https://mcp.browse.ai/mcp"
     }
   }
 }

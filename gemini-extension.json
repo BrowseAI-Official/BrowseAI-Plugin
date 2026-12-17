@@ -6,11 +6,7 @@
   "mcpServers": {
     "browse-ai": {
       "url": "https://mcp.browse.ai/mcp",
-      "type": "http",
-      "headers": {
-        "X-Source-Name": "gemini-extension",
-        "X-Source-Version": "0.2.0"
-      }
+      "type": "http"
     }
   }
 }
