@@ -1,6 +1,6 @@
 {
   "name": "browse-ai",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official Browse AI plugin in the vendor-neutral Open Plugin format with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
   "author": {
     "name": "Browse AI",

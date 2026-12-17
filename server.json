@@ -3,7 +3,7 @@
   "name": "ai.browse/browse-ai",
   "title": "Browse AI",
   "description": "Extract and monitor structured data from any website with Browse AI robots.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "websiteUrl": "https://www.browse.ai",
   "repository": {
     "url": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
