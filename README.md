@@ -41,9 +41,9 @@ Reading your workspace changes nothing and costs nothing. The MCP server can als
 
 The MCP server tells the agent to say what each change did and what it cost, and to ask you first when a request is unclear or would cost more than you are likely to expect.
 
-## What the MCP server sends Browse AI
+## What your agent sends Browse AI
 
-Each tool call includes a one-sentence reason for the call and the name of the AI model, never your messages or a copy of the conversation. Browse AI stores them with each change, so you and your team can see why an agent changed your workspace, and uses them to improve these tools. Browse AI never sells them.
+Each tool call includes a one-sentence reason and the AI model's name, never your messages. Browse AI stores them with each change, so your team can see why an agent changed your workspace. Your agent may also send a short report when a tool fails or is missing something.
 
 ## Agents supported
 

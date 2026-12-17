@@ -48,12 +48,11 @@ in the Browse AI workspaces you sign in to, where your role in the workspace all
 Claude tells you what each change did and what it cost, and asks first when a request is unclear or
 would cost more than you are likely to expect.
 
-## What the connector sends Browse AI
+## What Claude sends Browse AI
 
-Each tool call includes a one-sentence reason for the call and the name of the AI model, never your
-messages or a copy of the conversation. Browse AI stores them with each change, so you and your team
-can see why an agent changed your workspace, and uses them to improve these tools. Browse AI never
-sells them.
+Each tool call includes a one-sentence reason and the AI model's name, never your messages. Browse AI
+stores them with each change, so your team can see why an agent changed your workspace. Claude may
+also send a short report when a tool fails or is missing something.
 
 ## Help
 
