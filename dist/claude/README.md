@@ -23,9 +23,31 @@ In Claude Code:
 A Browse AI account. The first time Claude uses the connector, it opens your browser so you can
 sign in to Browse AI and authorize access. There is no API key to copy.
 
-Running a robot visits the target website and spends your workspace's credits. Claude tells you what
-each step did and what it cost, and asks first when a request is unclear or would cost more than you
-are likely to expect.
+## What the connector can change
+
+Reading your workspace changes nothing and costs nothing. The connector can also make these changes
+in the Browse AI workspaces you sign in to, where your role in the workspace allows them:
+
+- **Spend credits.** Running a robot, rerunning tasks, starting a bulk run, saving a robot from a
+  draft, adding a prebuilt robot, and creating or changing a monitor or a workflow visit websites and
+  spend your workspace's credits. Monitors and workflows keep spending on their schedule until you
+  pause or delete them. Training a robot with AI uses your plan's AI allowance, then credits. The
+  connector cannot buy credits, change your plan, or see payment details.
+- **Send data.** It exports a robot's data to a download link, or to the Amazon S3 bucket or Google
+  Sheets already connected to that robot, once or on a schedule. A run also starts the webhooks,
+  Google Sheets and Airtable syncs that you set up for the robot in the dashboard. Monitors email you
+  when the data changes. The connector can also send Browse AI a report about a tool that failed or
+  is missing. It cannot set up new integrations.
+- **Delete.** It deletes monitors, scheduled exports, workflows and formula columns, removes columns
+  from a draft robot, and stops a bulk run, which cancels its remaining tasks. These cannot be
+  undone. It cannot delete robots, tasks or captured data.
+- **Change settings.** A robot's name, the country it runs from, its default inputs and its table
+  columns, and your own notification settings.
+- **Change access.** Nothing. It cannot invite or remove members, change roles, create API keys or
+  change workspace settings, and it does not publish anything.
+
+Claude tells you what each change did and what it cost, and asks first when a request is unclear or
+would cost more than you are likely to expect.
 
 ## Help
 
