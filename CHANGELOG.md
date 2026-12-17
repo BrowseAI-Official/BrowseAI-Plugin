@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.2](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.1...browse-ai-v0.2.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* say what the agent sends Browse AI, in the listing's wording ([48a9488](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/48a9488da690195003e0e17b8820c0c25e4a1b00))
+* say what the MCP server sends Browse AI, and drop the feedback tool from the docs ([6f6b7eb](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/6f6b7eb1ae65721a50ea4c2174360e3a82831ca0))
+* use the listing's wording for what the agent sends Browse AI ([c62cab8](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/c62cab8610f5a32499bfb4bfc96f087c2186409a))
+
 ## [0.2.1](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.0...browse-ai-v0.2.1) (2026-12-17)
 
 
