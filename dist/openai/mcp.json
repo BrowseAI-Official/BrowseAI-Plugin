@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "browse-ai": {
+      "type": "streamable-http",
+      "url": "https://mcp.browse.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.browse.ai/authorize",
+            "tokenUrl": "https://auth.browse.ai/oauth/token",
+            "registrationUrl": "https://auth.browse.ai/oidc/register",
+            "resource": "https://mcp.browse.ai/mcp",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

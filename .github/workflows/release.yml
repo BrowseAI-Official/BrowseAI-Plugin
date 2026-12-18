@@ -44,11 +44,17 @@ jobs:
             gemini-extension.json mcp_config.json server.json BROWSE_AI.md \
             assets/ README.md LICENSE
 
-      - name: Upload release asset
+      # The package uploaded to OpenAI's plugin directory, which wants a ZIP
+      # with the plugin at its root.
+      - name: Create OpenAI package
+        if: ${{ steps.release.outputs.release_created }}
+        run: (cd dist/openai && zip -r -X ../../browse-ai-openai.zip .)
+
+      - name: Upload release assets
         if: ${{ steps.release.outputs.release_created }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ steps.release.outputs.tag_name }}" browse-ai-plugin.tar.gz
+        run: gh release upload "${{ steps.release.outputs.tag_name }}" browse-ai-plugin.tar.gz browse-ai-openai.zip
 
   mcp-registry:
     needs: release-please

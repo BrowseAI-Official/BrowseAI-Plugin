@@ -17,6 +17,7 @@ This repository is the plugin distribution repo for Browse AI across Claude Code
 - `assets/logo.png`: the logo every manifest points at, except Antigravity's, which points at `assets/logo-padded.png`, the same artwork with the 10% transparent margin Antigravity asks for. `assets/logo-plate.png` puts it on an opaque white plate, for forms that ask for a logo URL with a background, such as Cursor's publisher form
 - `scripts/validate.mjs`: checks that all of the above agree
 - `dist/claude/`: the folder submitted to Anthropic's plugin directory. `scripts/build-claude-directory.mjs` generates it from the Claude manifest, the Claude MCP config, the logo, the license and `scripts/claude-directory/README.md`. Never edit it by hand
+- `dist/openai/`: the package uploaded, as a ZIP, to OpenAI's plugin directory, which lists plugins in ChatGPT and Codex. `scripts/build-openai-package.mjs` generates it from the Codex manifest, the Codex MCP config, the logo, the license and `scripts/openai-directory/openai.json`, which holds the listing, the review test cases and the OAuth settings. Never edit it by hand. Each release attaches it as `browse-ai-openai.zip`
 - `scripts/test-install.mjs`: installs the plugin into one agent CLI from this checkout and checks that the CLI registered the MCP server. CI runs it for Claude Code, Codex, Gemini CLI, Copilot CLI (the repository and the `copilot/` folder), Grok Build and Antigravity. Cursor, Kimi Code and VS Code have no command that installs a plugin without a sign-in or a terminal UI, so they are not covered
 - `MCP_CLIENT_SUPPORT.md`: which MCP capabilities each agent supports. It carries an "As of" date. Update the date and the sources whenever you change a cell
 
@@ -36,7 +37,13 @@ node scripts/build-claude-directory.mjs
 
 Run this after changing the Claude manifest, the Claude MCP config or the logo. `scripts/validate.mjs` fails while `dist/claude/` is stale.
 
-Run all three before committing.
+```bash
+node scripts/build-openai-package.mjs
+```
+
+Run this after changing the Codex manifest, the Codex MCP config, the logo or `scripts/openai-directory/openai.json`. `scripts/validate.mjs` fails while `dist/openai/` is stale, or when the listing breaks a limit of OpenAI's review form.
+
+Run all four before committing.
 
 ```bash
 node scripts/test-install.mjs claude
@@ -67,6 +74,7 @@ Each of these was found by running the client, and each cost a failed install or
 | MCP Registry | Domain proof for `ai.browse/*` uses a TXT record on the apex of `browse.ai`. The `.well-known` file method does not follow redirects, and `browse.ai` redirects to `www.browse.ai` |
 | Claude Code | `claude plugin marketplace add` takes an absolute path or one that starts with `./`. A bare `.` is rejected |
 | Anthropic's directory | It scans every file in the submitted folder and refuses `CLAUDE.md` and `AGENTS.md` files, scripts that read environment variables, and workflow files that download and run code. That is why it gets `dist/claude/` and not the repository root. It wants the icon at `.claude-plugin/icon.png` |
+| OpenAI's plugin directory | It takes a ZIP with one plugin root, reads the MCP server only from a root `mcp.json` (or `.mcp.json`), and refuses API keys, headers and reviewer credentials in the package. That is why it gets `dist/openai/`. Reviewer credentials go in the dashboard |
 | Cursor, Kimi Code, VS Code | No command installs a plugin without a sign-in or a terminal UI, so `scripts/test-install.mjs` cannot cover them |
 
 ## Adding or changing a vendor

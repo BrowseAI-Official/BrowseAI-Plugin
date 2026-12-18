@@ -65,6 +65,11 @@
           "type": "json",
           "path": "dist/claude/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "dist/openai/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

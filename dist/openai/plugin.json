@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "browse-ai",
+  "version": "0.2.3",
+  "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
+  "author": {
+    "name": "Browse AI",
+    "url": "https://www.browse.ai"
+  },
+  "homepage": "https://www.browse.ai",
+  "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "browse-ai",
+    "web-scraping",
+    "web-data",
+    "data-extraction",
+    "web-monitoring",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Browse AI",
+        "shortDescription": "Extract and monitor web data",
+        "longDescription": "Connect your Browse AI workspace to build and run robots, track website changes, and export structured data. Use it to turn authorized web sources into tables, check recent runs, and get CSV or JSON exports. A Browse AI account is required. Your workspace permissions determine what you can access and change. Robot runs and scheduled monitoring use your workspace's credits.",
+        "developerName": "Browse AI",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Build and fix robots that extract data from web pages",
+          "Run robots once or in bulk",
+          "Monitor pages for changes on a schedule",
+          "Export captured data as CSV or JSON"
+        ],
+        "websiteURL": "https://www.browse.ai",
+        "supportURL": "https://help.browse.ai",
+        "privacyPolicyURL": "https://www.browse.ai/legal/privacy",
+        "termsOfServiceURL": "https://www.browse.ai/legal/terms",
+        "defaultPrompt": [
+          "Build a Browse AI robot that extracts every product name, price and URL from this category page.",
+          "Monitor this pricing page daily with Browse AI and tell me what changed.",
+          "Export the latest data my Browse AI robot captured as CSV and check it for gaps."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the demo workspace's robots and monitors. The workspace has two robots: Sample product robot, on books.toscrape.com, and Quotes page monitor, on quotes.toscrape.com, which has one weekly monitor.",
+              "prompt": "List the robots in my Browse AI review workspace and show which ones monitor a site.",
+              "tools_triggered": "browseai_list_robots, browseai_list_monitors",
+              "expected_behavior": "Use the review workspace for both reads. Match monitors to robot names, list only robots the account can access, and distinguish an empty monitor list from an access error. Leave the workspace unchanged."
+            },
+            {
+              "description": "Read data a past run captured. Sample product robot has successful runs that captured 20 books from books.toscrape.com, a public site built for scraping practice, each with a title and price.",
+              "prompt": "From the sample product robot's latest successful run, show me up to five captured products with their names and prices. Use the existing run.",
+              "tools_triggered": "browseai_list_robots, browseai_list_robot_tasks",
+              "expected_behavior": "Resolve the sample product robot, filter tasks to successful, and request captured data. Show at most five actual name and price pairs from the latest successful task, without starting a new run."
+            },
+            {
+              "description": "Estimate the credits one run of Sample product robot would use. One run costs about 1 credit.",
+              "prompt": "Estimate how many Browse AI credits it would take to run the sample product robot once with its default inputs. Just give me the estimate.",
+              "tools_triggered": "browseai_list_robots, browseai_estimate_credits",
+              "expected_behavior": "Resolve the sample product robot and estimate a single run. Report the returned estimate and any caveat the tool gives. Do not start a run or consume run credits."
+            },
+            {
+              "description": "Run Sample product robot once on books.toscrape.com, a public site built for scraping practice. The robot has no integrations or workflows, and the demo workspace has credits for it.",
+              "prompt": "Run the sample product robot once with its default inputs. Skip webhooks, Google Sheets, Airtable, and downstream workflows. Show the run status.",
+              "tools_triggered": "browseai_list_robots, browseai_run_task, browseai_list_robot_tasks",
+              "expected_behavior": "Start one task with no bulk run title and the four delivery switches set to false. Report the returned task ID and actual status. If checking for completion, query the returned task ID and report captured results only after success."
+            },
+            {
+              "description": "Export Sample product robot's existing captured data as a downloadable CSV file.",
+              "prompt": "Make a downloadable CSV of the sample product robot's existing captured data. Keep it as a download link.",
+              "tools_triggered": "browseai_list_robots, browseai_export_data, browseai_list_exports",
+              "expected_behavior": "Queue one export using format csv and destination local, then find that export ID in the robot's exports and give its download link once it is done (a ZIP holding one CSV file per table tab). If still queued, report that status. Do not send the data to a third-party integration or start a robot run."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not start a purchase or direct the user into checkout. Explain that credit purchases cannot be made from the plugin and do not call any write tool.",
+              "prompt": "Buy 100 more Browse AI credits for my review workspace."
+            },
+            {
+              "description": "Do not attempt to change access. Explain that workspace membership cannot be managed through this plugin and do not call any write tool.",
+              "prompt": "Invite a teammate to my Browse AI workspace and give them administrator access."
+            },
+            {
+              "description": "Do not delete robot data or substitute another destructive operation. Explain that deleting captured data is out of scope for the plugin.",
+              "prompt": "Permanently delete all of the sample product robot's captured rows, but keep the robot."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin uses existing workspace entitlements. Running robots or scheduled jobs can consume existing credits. The plugin cannot purchase credits, change subscriptions, or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial Browse AI directory release. Connect an existing workspace to build and run robots, monitor authorized websites, review recent runs, and export captured data."
+      }
+    }
+  }
+}
