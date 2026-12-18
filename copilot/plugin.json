@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "browse-ai",
+  "version": "0.2.2",
+  "description": "Browse AI tools for GitHub Copilot: an MCP server for extracting and monitoring data from any website, running robots in bulk, and exporting the results.",
+  "author": {
+    "name": "Browse AI",
+    "url": "https://www.browse.ai"
+  },
+  "homepage": "https://www.browse.ai",
+  "repository": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "license": "MIT",
+  "keywords": [
+    "browse-ai",
+    "web-scraping",
+    "web-data",
+    "data-extraction",
+    "web-monitoring",
+    "scraper",
+    "crawler",
+    "automation",
+    "no-code",
+    "mcp"
+  ]
+}

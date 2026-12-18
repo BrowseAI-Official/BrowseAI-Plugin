@@ -53,19 +53,20 @@ Each tool call includes a one-sentence reason and the AI model's name, never you
 | Cursor | `.cursor-plugin/plugin.json` | `agents/cursor/mcp.json` |
 | Codex | `.codex-plugin/plugin.json` | `agents/codex/.mcp.json` |
 | GitHub Copilot | `.plugin/plugin.json`, then `.github/plugin/plugin.json` | `agents/open-plugin/.mcp.json` |
+| GitHub Copilot, awesome-copilot listing | `copilot/plugin.json` | `copilot/mcp.json` |
 | Gemini CLI | `gemini-extension.json` | inline |
 | VS Code and other Open Plugin hosts | `.plugin/plugin.json` | `agents/open-plugin/.mcp.json` |
 | Grok Build | `.grok-plugin/plugin.json` | `agents/grok/mcp.json` |
 | Kimi Code | `.kimi-plugin/plugin.json` | inline |
 | Antigravity | `.antigravity-plugin/plugin.json` | `mcp_config.json` |
 
-`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` make this repository installable as a marketplace of its own in Claude Code, Codex and Copilot CLI. `server.json` is the listing for the [MCP Registry](https://registry.modelcontextprotocol.io).
+`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` make this repository installable as a marketplace of its own in Claude Code, Codex and Copilot CLI. `server.json` is the listing for the [MCP Registry](https://registry.modelcontextprotocol.io), published after each release.
 
 ## Repository structure
 
 Shared across all agents:
 
-- `assets/`: the logo used in marketplace listings
+- `assets/`: the logo used in marketplace listings, and a copy with a wider transparent margin for Antigravity
 - `BROWSE_AI.md`: the context file the Gemini CLI extension loads
 
 Each agent also has its own manifest and MCP config, listed above. `scripts/validate.mjs` checks that they all agree with each other.

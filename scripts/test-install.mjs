@@ -3,7 +3,7 @@
 // user would, then asks that CLI what it registered. No dependencies, no model
 // call, no sign-in, no secrets.
 //
-//   node scripts/test-install.mjs <claude|codex|gemini|copilot|grok|antigravity>
+//   node scripts/test-install.mjs <claude|codex|gemini|copilot|copilot-folder|grok|antigravity>
 //
 // The CLI must already be on PATH. It runs with a throwaway HOME and a scrubbed
 // environment, so it neither reads nor changes your real configuration.
@@ -12,7 +12,7 @@
 // GitHub Copilot CLI 1.0.124, Grok Build 1.0.106, Antigravity CLI 1.5.27.
 
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,6 +82,31 @@ const clients = {
         installed: plugin?.enabled === true,
         mcpUrl: server?.sourcePlugin === PLUGIN ? server.url : undefined,
       };
+    },
+  },
+
+  // The copilot/ folder submitted to awesome-copilot, installed the way its
+  // intake checks do: from a one-plugin marketplace that lists the folder.
+  "copilot-folder": {
+    install(home) {
+      const marketplace = join(home, "marketplace");
+      cpSync(join(root, "copilot"), join(marketplace, PLUGIN), { recursive: true });
+      writeFileSync(
+        join(marketplace, "marketplace.json"),
+        JSON.stringify({
+          name: "copilot-folder",
+          metadata: { description: "The copilot/ folder only", version: "1.0.0", pluginRoot: "." },
+          owner: { name: "Browse AI" },
+          plugins: [{ name: PLUGIN, source: `./${PLUGIN}` }],
+        }),
+      );
+      return [
+        ["copilot", "plugin", "marketplace", "add", marketplace],
+        ["copilot", "plugin", "install", `${PLUGIN}@copilot-folder`],
+      ];
+    },
+    read() {
+      return clients.copilot.read();
     },
   },
 
@@ -171,8 +196,9 @@ function json(...command) {
 }
 
 try {
-  console.log(`INFO ${name}: ${run(client.install[0][0], "--version").trim().split("\n")[0]}`);
-  for (const command of client.install) run(...command);
+  const commands = typeof client.install === "function" ? client.install(home) : client.install;
+  console.log(`INFO ${name}: ${run(commands[0][0], "--version").trim().split("\n")[0]}`);
+  for (const command of commands) run(...command);
 
   const state = client.read();
   check(state.installed, `plugin ${PLUGIN} is installed and enabled`);

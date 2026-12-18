@@ -12,6 +12,8 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: release
@@ -38,7 +40,7 @@ jobs:
           tar -czvf browse-ai-plugin.tar.gz --dereference \
             .claude-plugin/ .cursor-plugin/ .codex-plugin/ .kimi-plugin/ \
             .grok-plugin/ .antigravity-plugin/ .github/plugin/ .plugin/ \
-            .agents/plugins/ agents/ \
+            .agents/plugins/ agents/ copilot/ \
             gemini-extension.json mcp_config.json server.json BROWSE_AI.md \
             assets/ README.md LICENSE
 
@@ -47,3 +49,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "${{ steps.release.outputs.tag_name }}" browse-ai-plugin.tar.gz
+
+  mcp-registry:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-mcp-registry.yml
