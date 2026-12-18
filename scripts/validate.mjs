@@ -7,6 +7,11 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { OUTPUT_DIRECTORY, findStaleFiles } from "./build-claude-directory.mjs";
+import {
+  OUTPUT_DIRECTORY as OPENAI_OUTPUT_DIRECTORY,
+  findListingProblems as findOpenAiListingProblems,
+  findStaleFiles as findStaleOpenAiFiles,
+} from "./build-openai-package.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -41,6 +46,7 @@ const manifests = [
   ".antigravity-plugin/plugin.json",
   ".plugin/plugin.json",
   "copilot/plugin.json",
+  "dist/openai/plugin.json",
   "gemini-extension.json",
 ];
 
@@ -52,6 +58,7 @@ const mcpConfigs = [
   ["agents/grok/mcp.json", (j) => j.mcpServers],
   ["agents/open-plugin/.mcp.json", (j) => j.mcpServers],
   ["copilot/mcp.json", (j) => j.mcpServers],
+  ["dist/openai/mcp.json", (j) => j.mcpServers],
   ["mcp_config.json", (j) => j.mcpServers],
   [".kimi-plugin/plugin.json", (j) => j.mcpServers],
   ["gemini-extension.json", (j) => j.mcpServers],
@@ -182,6 +189,12 @@ if (!existsSync(join(root, "LICENSE"))) error("LICENSE", "missing");
 for (const problem of findStaleFiles()) {
   error(OUTPUT_DIRECTORY, `${problem}; run node scripts/build-claude-directory.mjs`);
 }
+
+// 10. The package uploaded to OpenAI's plugin directory matches its sources and its limits.
+for (const problem of findStaleOpenAiFiles()) {
+  error(OPENAI_OUTPUT_DIRECTORY, `${problem}; run node scripts/build-openai-package.mjs`);
+}
+for (const problem of findOpenAiListingProblems()) error(OPENAI_OUTPUT_DIRECTORY, problem);
 
 for (const message of errors) console.log(`error    ${message}`);
 console.log(`\n${manifests.length} manifests, ${mcpConfigs.length} MCP configs checked: ${errors.length} error(s)`);
