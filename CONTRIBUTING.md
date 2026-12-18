@@ -18,7 +18,7 @@ node scripts/build-claude-directory.mjs
 
 The first command checks that every manifest and MCP config agrees with the others. The second validates the Claude Code plugin and marketplace manifests. The third regenerates `dist/claude/`, the folder submitted to Anthropic's plugin directory. Run it after changing the Claude manifest, the Claude MCP config or the logo, and commit the result. The first command fails while that folder is stale. CI runs the first two on every pull request.
 
-CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity from the checkout and checks that each one registered the MCP server. To run that for one client whose CLI is on your `PATH`:
+CI also installs the plugin into Claude Code, Codex, Gemini CLI, Copilot CLI (from the repository and from the `copilot/` folder), Grok Build and Antigravity from the checkout and checks that each one registered the MCP server. To run that for one client whose CLI is on your `PATH`:
 
 ```bash
 node scripts/test-install.mjs claude

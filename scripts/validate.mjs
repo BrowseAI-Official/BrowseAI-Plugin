@@ -40,6 +40,7 @@ const manifests = [
   ".kimi-plugin/plugin.json",
   ".antigravity-plugin/plugin.json",
   ".plugin/plugin.json",
+  "copilot/plugin.json",
   "gemini-extension.json",
 ];
 
@@ -50,6 +51,7 @@ const mcpConfigs = [
   ["agents/cursor/mcp.json", (j) => j.mcpServers],
   ["agents/grok/mcp.json", (j) => j.mcpServers],
   ["agents/open-plugin/.mcp.json", (j) => j.mcpServers],
+  ["copilot/mcp.json", (j) => j.mcpServers],
   ["mcp_config.json", (j) => j.mcpServers],
   [".kimi-plugin/plugin.json", (j) => j.mcpServers],
   ["gemini-extension.json", (j) => j.mcpServers],
@@ -110,7 +112,38 @@ if (server) {
   if ((server.description ?? "").length > 100) error("server.json", "description is over 100 characters");
 }
 
-// 5. release-please bumps every file that holds a version.
+// 5. The copilot/ folder submitted to awesome-copilot follows Agent Plugins
+// 1.0, whose checks reject any top-level field outside the spec.
+const AGENT_PLUGINS = "https://agent-plugins.org/schemas/1.0.0";
+const agentPluginFields = new Set([
+  "$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions",
+]);
+const copilotManifest = readJson("copilot/plugin.json");
+if (copilotManifest) {
+  if (copilotManifest.$schema !== `${AGENT_PLUGINS}/plugin.schema.json`) {
+    error("copilot/plugin.json", `$schema must be "${AGENT_PLUGINS}/plugin.schema.json"`);
+  }
+  for (const field of Object.keys(copilotManifest)) {
+    if (!agentPluginFields.has(field)) error("copilot/plugin.json", `"${field}" is not an Agent Plugins 1.0 field`);
+  }
+}
+const copilotMcp = readJson("copilot/mcp.json");
+if (copilotMcp) {
+  if (copilotMcp.$schema !== `${AGENT_PLUGINS}/mcp.schema.json`) {
+    error("copilot/mcp.json", `$schema must be "${AGENT_PLUGINS}/mcp.schema.json"`);
+  }
+  if (copilotMcp.mcpServers?.[PLUGIN_NAME]?.type !== "streamable-http") {
+    error("copilot/mcp.json", `"${PLUGIN_NAME}" must be a streamable-http server`);
+  }
+}
+
+// 6. Antigravity's marketplace cards recommend 120 to 160 characters.
+const antigravityDescription = readJson(".antigravity-plugin/plugin.json")?.description ?? "";
+if (antigravityDescription.length > 160) {
+  error(".antigravity-plugin/plugin.json", `description is ${antigravityDescription.length} characters; keep it to 160`);
+}
+
+// 7. release-please bumps every file that holds a version.
 const releaseConfig = readJson("release-please-config.json");
 if (releaseConfig) {
   const bumped = new Set((releaseConfig.packages?.["."]?.["extra-files"] ?? []).map((f) => f.path));
@@ -125,22 +158,26 @@ if (releaseConfig) {
   }
 }
 
-// 6. Things a marketplace reviewer would bounce.
-const logo = join(root, "assets/logo.png");
+// 8. Things a marketplace reviewer would bounce.
+// logo-padded.png is the same artwork with the 10% transparent margin
+// Antigravity asks for.
 const PNG_SIGNATURE = "89504e470d0a1a0a";
-if (!existsSync(logo)) {
-  error("assets/logo.png", "missing; every manifest's logo field points at it");
-} else {
+for (const file of ["assets/logo.png", "assets/logo-padded.png"]) {
+  const logo = join(root, file);
+  if (!existsSync(logo)) {
+    error(file, "missing; a manifest's logo field points at it");
+    continue;
+  }
   const header = readFileSync(logo).subarray(0, 24);
   if (header.subarray(0, 8).toString("hex") !== PNG_SIGNATURE) {
-    error("assets/logo.png", "is not a PNG file");
+    error(file, "is not a PNG file");
   } else if (header.readUInt32BE(16) !== header.readUInt32BE(20)) {
-    error("assets/logo.png", "must be square; marketplaces crop anything else");
+    error(file, "must be square; marketplaces crop anything else");
   }
 }
 if (!existsSync(join(root, "LICENSE"))) error("LICENSE", "missing");
 
-// 7. The folder submitted to Anthropic's plugin directory matches its sources.
+// 9. The folder submitted to Anthropic's plugin directory matches its sources.
 for (const problem of findStaleFiles()) {
   error(OUTPUT_DIRECTORY, `${problem}; run node scripts/build-claude-directory.mjs`);
 }

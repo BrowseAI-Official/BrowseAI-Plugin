@@ -9,14 +9,15 @@ This repository is the plugin distribution repo for Browse AI across Claude Code
 - `.agents/plugins/marketplace.json`: the Codex-native marketplace file
 - `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.github/plugin/plugin.json` (Copilot), `.grok-plugin/plugin.json`, `.kimi-plugin/plugin.json` (MCP server declared inline), `.antigravity-plugin/plugin.json`, `.plugin/plugin.json` (Open Plugin)
 - `agents/<vendor>/`: one MCP config per vendor, because each one wants a different filename or shape. Copilot shares `agents/open-plugin/`
+- `copilot/`: the plugin submitted to awesome-copilot, Copilot's built-in marketplace, in the Agent Plugins 1.0 format its intake checks require: `plugin.json` and `mcp.json` at the folder root, plus the README its website shows. The rest of the repository keeps serving Copilot CLI installs from `.plugin/plugin.json`
 - `mcp_config.json`: the MCP config Antigravity loads from the plugin root. It uses `serverUrl`, and its server key is `mcp` because Antigravity prefixes the key with the plugin name
 - `gemini-extension.json` and `BROWSE_AI.md`: the Gemini CLI extension and its context file
-- `server.json`: the MCP Registry listing
+- `server.json`: the MCP Registry listing. `.github/workflows/publish-mcp-registry.yml` publishes it after each release
 - `.claude/CLAUDE.md`: points Claude Code at this file. It lives under `.claude/` because a `CLAUDE.md` at the plugin root draws a validation warning
-- `assets/logo.png`: the logo every manifest points at
+- `assets/logo.png`: the logo every manifest points at, except Antigravity's, which points at `assets/logo-padded.png`, the same artwork with the 10% transparent margin Antigravity asks for
 - `scripts/validate.mjs`: checks that all of the above agree
 - `dist/claude/`: the folder submitted to Anthropic's plugin directory. `scripts/build-claude-directory.mjs` generates it from the Claude manifest, the Claude MCP config, the logo, the license and `scripts/claude-directory/README.md`. Never edit it by hand
-- `scripts/test-install.mjs`: installs the plugin into one agent CLI from this checkout and checks that the CLI registered the MCP server. CI runs it for Claude Code, Codex, Gemini CLI, Copilot CLI, Grok Build and Antigravity. Cursor, Kimi Code and VS Code have no command that installs a plugin without a sign-in or a terminal UI, so they are not covered
+- `scripts/test-install.mjs`: installs the plugin into one agent CLI from this checkout and checks that the CLI registered the MCP server. CI runs it for Claude Code, Codex, Gemini CLI, Copilot CLI (the repository and the `copilot/` folder), Grok Build and Antigravity. Cursor, Kimi Code and VS Code have no command that installs a plugin without a sign-in or a terminal UI, so they are not covered
 - `MCP_CLIENT_SUPPORT.md`: which MCP capabilities each agent supports. It carries an "As of" date. Update the date and the sources whenever you change a cell
 
 ## Commands
@@ -41,7 +42,7 @@ Run all three before committing.
 node scripts/test-install.mjs claude
 ```
 
-Run this for a client (`claude`, `codex`, `gemini`, `copilot`, `grok` or `antigravity`) after changing its manifest or MCP config. The CLI must be on your `PATH`. It uses a throwaway home directory, makes no model call and needs no sign-in.
+Run this for a client (`claude`, `codex`, `gemini`, `copilot`, `copilot-folder`, `grok` or `antigravity`) after changing its manifest or MCP config. The CLI must be on your `PATH`. It uses a throwaway home directory, makes no model call and needs no sign-in.
 
 ## Editing rules
 
@@ -62,6 +63,8 @@ Each of these was found by running the client, and each cost a failed install or
 | Gemini CLI | Wants `url` with `"type": "http"`. `httpUrl` still loads but is deprecated |
 | Antigravity | Loads `mcp_config.json` from the plugin root, with `serverUrl` and the server key `mcp`. `agy plugin validate --strict` warns that `AGENTS.md` is not loaded as a rule, which is intended |
 | Copilot CLI | Reads `.plugin/plugin.json` before `.github/plugin/plugin.json`, so both manifests point at `agents/open-plugin/.mcp.json` |
+| awesome-copilot | Its intake checks want an Agent Plugins 1.0 `plugin.json` and `mcp.json` at the plugin root, with no fields outside that spec, and refuse `.mcp.json`. A root `plugin.json` would also take precedence over `.plugin/plugin.json` in Copilot CLI, so the submitted plugin lives in `copilot/` |
+| MCP Registry | Domain proof for `ai.browse/*` uses a TXT record on the apex of `browse.ai`. The `.well-known` file method does not follow redirects, and `browse.ai` redirects to `www.browse.ai` |
 | Claude Code | `claude plugin marketplace add` takes an absolute path or one that starts with `./`. A bare `.` is rejected |
 | Anthropic's directory | It scans every file in the submitted folder and refuses `CLAUDE.md` and `AGENTS.md` files, scripts that read environment variables, and workflow files that download and run code. That is why it gets `dist/claude/` and not the repository root. It wants the icon at `.claude-plugin/icon.png` |
 | Cursor, Kimi Code, VS Code | No command installs a plugin without a sign-in or a terminal UI, so `scripts/test-install.mjs` cannot cover them |

@@ -2,14 +2,13 @@
   "name": "browse-ai",
   "displayName": "Browse AI",
   "version": "0.2.2",
-  "description": "Official Browse AI plugin for Antigravity with MCP access for extracting structured data from any website, monitoring pages for changes, running robots in bulk, and exporting the results.",
-  "logo": "assets/logo.png",
+  "description": "Official Browse AI plugin for Antigravity: extract structured data from any website, monitor pages for changes, run robots in bulk, and export the results.",
+  "logo": "assets/logo-padded.png",
   "suggestedPrompts": [
     "Build a Browse AI robot that extracts every product name, price and URL from this category page",
     "Monitor this pricing page daily with Browse AI and tell me what changed",
     "Export the latest data my Browse AI robot captured as CSV and check it for gaps"
   ],
-  "category": "Data",
   "keywords": [
     "browse-ai",
     "web-scraping",

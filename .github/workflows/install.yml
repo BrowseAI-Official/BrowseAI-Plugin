@@ -27,6 +27,8 @@ jobs:
             package: "@google/gemini-cli"
           - client: copilot
             package: "@github/copilot"
+          - client: copilot-folder
+            package: "@github/copilot"
           - client: grok
             package: "@xai-official/grok"
           # Antigravity ships no npm package. Its installer downloads a
