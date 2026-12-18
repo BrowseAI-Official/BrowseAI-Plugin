@@ -14,7 +14,7 @@ This repository is the plugin distribution repo for Browse AI across Claude Code
 - `gemini-extension.json` and `BROWSE_AI.md`: the Gemini CLI extension and its context file
 - `server.json`: the MCP Registry listing. `.github/workflows/publish-mcp-registry.yml` publishes it after each release
 - `.claude/CLAUDE.md`: points Claude Code at this file. It lives under `.claude/` because a `CLAUDE.md` at the plugin root draws a validation warning
-- `assets/logo.png`: the logo every manifest points at, except Antigravity's, which points at `assets/logo-padded.png`, the same artwork with the 10% transparent margin Antigravity asks for
+- `assets/logo.png`: the logo every manifest points at, except Antigravity's, which points at `assets/logo-padded.png`, the same artwork with the 10% transparent margin Antigravity asks for. `assets/logo-plate.png` puts it on an opaque white plate, for forms that ask for a logo URL with a background, such as Cursor's publisher form
 - `scripts/validate.mjs`: checks that all of the above agree
 - `dist/claude/`: the folder submitted to Anthropic's plugin directory. `scripts/build-claude-directory.mjs` generates it from the Claude manifest, the Claude MCP config, the logo, the license and `scripts/claude-directory/README.md`. Never edit it by hand
 - `scripts/test-install.mjs`: installs the plugin into one agent CLI from this checkout and checks that the CLI registered the MCP server. CI runs it for Claude Code, Codex, Gemini CLI, Copilot CLI (the repository and the `copilot/` folder), Grok Build and Antigravity. Cursor, Kimi Code and VS Code have no command that installs a plugin without a sign-in or a terminal UI, so they are not covered

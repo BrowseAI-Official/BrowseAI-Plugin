@@ -160,9 +160,10 @@ if (releaseConfig) {
 
 // 8. Things a marketplace reviewer would bounce.
 // logo-padded.png is the same artwork with the 10% transparent margin
-// Antigravity asks for.
+// Antigravity asks for; logo-plate.png puts it on the opaque white plate
+// Cursor's publisher form asks for.
 const PNG_SIGNATURE = "89504e470d0a1a0a";
-for (const file of ["assets/logo.png", "assets/logo-padded.png"]) {
+for (const file of ["assets/logo.png", "assets/logo-padded.png", "assets/logo-plate.png"]) {
   const logo = join(root, file);
   if (!existsSync(logo)) {
     error(file, "missing; a manifest's logo field points at it");
