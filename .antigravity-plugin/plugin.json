@@ -1,7 +1,7 @@
 {
   "name": "browse-ai",
   "displayName": "Browse AI",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Official Browse AI plugin for Antigravity: extract structured data from any website, monitor pages for changes, run robots in bulk, and export the results.",
   "logo": "assets/logo-padded.png",
   "suggestedPrompts": [
