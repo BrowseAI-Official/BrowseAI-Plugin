@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.2...browse-ai-v0.2.3) (2026-12-18)
+
+
+### Features
+
+* get ready for awesome-copilot, the MCP Registry and the Antigravity Marketplace ([cc3591a](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/cc3591a422eb32e79a971124ca2cac4ab94df847))
+* get ready for awesome-copilot, the MCP Registry and the Antigravity Marketplace ([b7468c0](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/b7468c06bfa8e1387c6ba78e131b76dec86e8990))
+
 ## [0.2.2](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.1...browse-ai-v0.2.2) (2026-12-17)
 
 
