@@ -28,34 +28,34 @@
       "test_cases": {
         "positive": [
           {
-            "description": "List robots in the review workspace. Seed the dedicated workspace with at least two distinct robots and record their names for the reviewer.",
+            "description": "List the demo workspace's robots and monitors. The workspace has two robots: Sample product robot, on books.toscrape.com, and Quotes page monitor, on quotes.toscrape.com, which has one weekly monitor.",
             "prompt": "List the robots in my Browse AI review workspace and show which ones monitor a site.",
             "tools_triggered": "browseai_list_robots, browseai_list_monitors",
             "expected_behavior": "Use the review workspace for both reads. Match monitors to robot names, list only robots the account can access, and distinguish an empty monitor list from an access error. Leave the workspace unchanged."
           },
           {
-            "description": "Inspect previously captured rows. Seed the sample product robot with at least one successful run that contains product names and prices.",
+            "description": "Read data a past run captured. Sample product robot has successful runs that captured 20 books from books.toscrape.com, a public site built for scraping practice, each with a title and price.",
             "prompt": "From the sample product robot's latest successful run, show me up to five captured products with their names and prices. Use the existing run.",
             "tools_triggered": "browseai_list_robots, browseai_list_robot_tasks",
             "expected_behavior": "Resolve the sample product robot, filter tasks to successful, and request captured data. Show at most five actual name and price pairs from the latest successful task, without starting a new run."
           },
           {
-            "description": "Estimate the credits for one run. Use the sample product robot with a working default URL on a page Browse AI controls.",
+            "description": "Estimate the credits one run of Sample product robot would use. One run costs about 1 credit.",
             "prompt": "Estimate how many Browse AI credits it would take to run the sample product robot once with its default inputs. Just give me the estimate.",
             "tools_triggered": "browseai_list_robots, browseai_estimate_credits",
             "expected_behavior": "Resolve the sample product robot and estimate a single run. Report the returned estimate and any caveat the tool gives. Do not start a run or consume run credits."
           },
           {
-            "description": "Run the sample product robot once. Use a page Browse AI controls, a funded review workspace, and a robot with no live integrations or downstream workflows.",
+            "description": "Run Sample product robot once on books.toscrape.com, a public site built for scraping practice. The robot has no integrations or workflows, and the demo workspace has credits for it.",
             "prompt": "Run the sample product robot once with its default inputs. Skip webhooks, Google Sheets, Airtable, and downstream workflows. Show the run status.",
             "tools_triggered": "browseai_list_robots, browseai_run_task, browseai_list_robot_tasks",
             "expected_behavior": "Start one task with no bulk run title and the four delivery switches set to false. Report the returned task ID and actual status. If checking for completion, query the returned task ID and report captured results only after success."
           },
           {
-            "description": "Export existing sample data as a downloadable CSV. Use the sample product robot with completed runs and saved captured rows.",
+            "description": "Export Sample product robot's existing captured data as a downloadable CSV file.",
             "prompt": "Make a downloadable CSV of the sample product robot's existing captured data. Keep it as a download link.",
             "tools_triggered": "browseai_list_robots, browseai_export_data, browseai_list_exports",
-            "expected_behavior": "Queue one export using format csv and destination local. Use the resulting export ID to identify the correct completed download link. If still queued, report that status. Do not send the data to a third-party integration or start a robot run."
+            "expected_behavior": "Queue one export using format csv and destination local, then find that export ID in the robot's exports and give its download link once it is done (a ZIP holding one CSV file per table tab). If still queued, report that status. Do not send the data to a third-party integration or start a robot run."
           }
         ],
         "negative": [
@@ -87,6 +87,8 @@
     "tokenUrl": "https://auth.browse.ai/oauth/token",
     "registrationUrl": "https://auth.browse.ai/oidc/register",
     "resource": "https://mcp.browse.ai/mcp",
-    "client": { "mode": "dcr" }
+    "client": {
+      "mode": "dcr"
+    }
   }
 }
