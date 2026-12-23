@@ -66,7 +66,7 @@ Each tool call includes a one-sentence reason and the AI model's name, never you
 
 Shared across all agents:
 
-- `assets/`: the logo used in marketplace listings, a copy with a wider transparent margin for Antigravity, and a copy on a white plate for Cursor's publisher form
+- `assets/`: the logo used in marketplace listings, a copy with a wider transparent margin for Antigravity, and a copy on a violet plate for Cursor's publisher form
 - `BROWSE_AI.md`: the context file the Gemini CLI extension loads
 
 Each agent also has its own manifest and MCP config, listed above. `scripts/validate.mjs` checks that they all agree with each other.
