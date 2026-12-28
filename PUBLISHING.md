@@ -72,6 +72,8 @@ Before the first submission:
 
 To submit, download `browse-ai-openai.zip` from the latest release (or run `node scripts/build-openai-package.mjs`, then `cd dist/openai && zip -r -X ../../browse-ai-openai.zip .`) and upload it at https://platform.openai.com/plugins. Fix the automated findings, complete Review details, submit, and press **Publish** once it is approved.
 
+Write the release notes in the dashboard for each submission. They are required, and they are not in the package because OpenAI would put the package's text back over what you typed. After a rejection, choose **Create draft from ZIP** on the same plugin, with a package that has a new version number, and say in the release notes what changed.
+
 After publication, OpenAI rescans the MCP server daily and picks up tool changes on its own. A changed listing, logo or test case needs a new ZIP and a new review.
 
 ## After each release

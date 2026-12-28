@@ -126,7 +126,9 @@ export function findListingProblems() {
       if (!testCase[field]) problem(`negative test case ${index + 1} has no ${field}`);
     }
   });
-  if (!publication?.release_notes) problem("publication.release_notes is required at submission");
+  // OpenAI reapplies a value in the package over the one in the dashboard, and
+  // the notes have to describe each submission.
+  if (publication?.release_notes !== undefined) problem("enter the release notes in OpenAI's dashboard, not in the package");
   return problems;
 }
 
