@@ -62,3 +62,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/publish-mcp-registry.yml
+    # Without this, the publish job gets an empty MCP_PRIVATE_KEY, even though the
+    # key belongs to its own environment.
+    secrets: inherit
