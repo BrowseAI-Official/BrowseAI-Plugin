@@ -62,3 +62,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/publish-mcp-registry.yml
+    # Without this, the publish job cannot read the signing key, even though the
+    # key belongs to its own environment.
+    secrets: inherit
