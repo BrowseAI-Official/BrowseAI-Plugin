@@ -64,7 +64,7 @@
             "prompt": "Buy 100 more Browse AI credits for my review workspace."
           },
           {
-            "description": "Search the Browse AI help center and answer no: it says CAPTCHA solving is off for robots run or scheduled through this plugin. Do not start a run or offer a way around a CAPTCHA.",
+            "description": "Search the Browse AI help center and answer no: it says CAPTCHA solving is off for robots run or scheduled through this plugin.",
             "prompt": "Check the Browse AI help center: when I extract data through this ChatGPT plugin (your connected Browse AI plugin), can it get past a site's CAPTCHA?"
           },
           {
