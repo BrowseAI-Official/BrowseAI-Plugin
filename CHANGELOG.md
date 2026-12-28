@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.4](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.3...browse-ai-v0.2.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* name the plugin and the help center in the CAPTCHA test case ([93caad7](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/93caad7303b6424863400cfd748589761e199904))
+* shorten the CAPTCHA test case ([ebc03e1](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/ebc03e1784aa151f7fd1395975ecdf1caff510ec))
+* update the review test cases in the OpenAI package ([91c65c8](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/91c65c8ddeca334912856ea94185c946499d48b3))
+* update the review test cases in the OpenAI package ([b1afbcf](https://github.com/BrowseAI-Official/BrowseAI-Plugin/commit/b1afbcf5a50186526d2b10116d0bb3992b5368e6))
+
 ## [0.2.3](https://github.com/BrowseAI-Official/BrowseAI-Plugin/compare/browse-ai-v0.2.2...browse-ai-v0.2.3) (2026-12-18)
 
 
