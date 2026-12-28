@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "browse-ai",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Turn any website into structured, monitored data: build robots, run them, and export what they capture.",
   "author": {
     "name": "Browse AI",
